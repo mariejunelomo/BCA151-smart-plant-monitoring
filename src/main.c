@@ -7,6 +7,8 @@
 #include <errno.h>
 #include <time.h>
 #include <sys/time.h>
+#include <stdint.h>
+#include "esp_timer.h"
 
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -43,6 +45,8 @@ static const char *TAG = "plant";
 #define SOIL_DRY_BIT BIT0
 #define SOIL_NOT_DRY_BIT BIT1
 #define WIFI_CONNECTED_BIT BIT2
+#define SOIL_VALID_BIT BIT3
+
 #define SOIL_DRY_THRESHOLD 3000
 #define CONFIRM_READINGS 3
 #define ALERT_COOLDOWN_MS 900000   /* FINAL: 15 minutes */
@@ -51,12 +55,17 @@ static const char *TAG = "plant";
 #define PLANT_ID "PlantMonitor-01"
 #define DHT_GPIO GPIO_NUM_13
 #define DHT_READ_EVERY_N_CYCLES 5   /* 5 x 1 s = one DHT11 read every 5 s */
+#define SOIL_READING_MAX_AGE_MS 3000
+#define DHT_READING_MAX_AGE_MS 15000
 
 typedef struct {
     int soil_moisture;
     int temperature_c;
     int humidity_pct;
-    bool dht_valid;      /* false if the latest DHT11 read failed */
+    bool soil_valid;
+    bool dht_valid;
+    int64_t soil_timestamp_us;
+    int64_t dht_timestamp_us;
 } sensor_data_t;
 
 typedef struct {
@@ -76,6 +85,8 @@ static volatile int latest_soil_adc = 0;
 static volatile int latest_temperature_c = 0;
 static volatile int latest_humidity_pct = 0;
 static volatile bool latest_dht_valid = false;
+static int64_t latest_soil_timestamp_us = 0;
+static int64_t latest_dht_timestamp_us = 0;
 
 /* Collect Telegram's response body so we can verify its JSON result. */
 static esp_err_t telegram_http_event_handler(esp_http_client_event_t *event)
@@ -877,6 +888,7 @@ static void wifi_init_sta(void)
 }
 
 
+
 /* Sensor Task */
 static void sensor_task(void *pvParameters)
 {
@@ -894,8 +906,10 @@ static void sensor_task(void *pvParameters)
         );
 
         if (adc_err == ESP_OK) {
+            sensor_data.soil_valid = true;
+            sensor_data.soil_timestamp_us = esp_timer_get_time();
 
-            /* The DHT11 is slow, so read it only every few cycles. */
+            /* Read the DHT11 every few cycles. */
             if (cycle % DHT_READ_EVERY_N_CYCLES == 0) {
                 dht11_reading_t dht;
                 esp_err_t err = dht11_read(&dht);
@@ -904,8 +918,10 @@ static void sensor_task(void *pvParameters)
                     sensor_data.temperature_c = dht.temperature_c;
                     sensor_data.humidity_pct = dht.humidity_pct;
                     sensor_data.dht_valid = true;
+                    sensor_data.dht_timestamp_us = esp_timer_get_time();
                 } else {
                     sensor_data.dht_valid = false;
+
                     ESP_LOGW(
                         TAG,
                         "DHT11 read failed: %s",
@@ -914,16 +930,18 @@ static void sensor_task(void *pvParameters)
                 }
             }
 
-            /* Send only a successfully acquired soil reading. */
-            xQueueSend(sensor_queue, &sensor_data, portMAX_DELAY);
-
         } else {
+            sensor_data.soil_valid = false;
+
             ESP_LOGW(
                 TAG,
-                "Soil ADC read failed: %s. Skipping this sample.",
+                "Soil ADC read failed: %s. Reporting invalid sample.",
                 esp_err_to_name(adc_err)
             );
         }
+
+        /* Send both valid readings and sensor failure reports. */
+        xQueueSend(sensor_queue, &sensor_data, portMAX_DELAY);
 
         cycle++;
 
@@ -946,30 +964,104 @@ static const char *get_moisture_status(int adc_value)
     }
 }
 
+
+
 /* Monitoring Task */
 static void monitoring_task(void *pvParameters)
 {
     sensor_data_t received_data;
 
-    bool confirmed_dry = false;   /* last confirmed state */
-    int opposite_count = 0;       /* readings in a row that disagree with it */
+    bool confirmed_dry = false;
+    int opposite_count = 0;
 
     ESP_LOGI(TAG, "Monitoring task started");
 
     while (1) {
         if (xQueueReceive(
-            sensor_queue,
-            &received_data,
-            portMAX_DELAY
-        ) == pdTRUE) {
+                sensor_queue,
+                &received_data,
+                pdMS_TO_TICKS(1000)
+            ) == pdTRUE) {
+
+            int64_t now_us = esp_timer_get_time();
+
+            /* Reject failed soil readings. */
+            if (!received_data.soil_valid) {
+                xEventGroupClearBits(
+                    plant_event_group,
+                    SOIL_VALID_BIT
+                );
+
+                opposite_count = 0;
+
+                ESP_LOGW(
+                    TAG,
+                    "Soil reading invalid. Soil state confirmation paused."
+                );
+
+                continue;
+            }
+
+            /* Reject readings that are already too old. */
+            int64_t soil_age_us =
+                now_us - received_data.soil_timestamp_us;
+
+            if (received_data.soil_timestamp_us <= 0 ||
+                soil_age_us < 0 ||
+                soil_age_us >
+                    (int64_t)SOIL_READING_MAX_AGE_MS * 1000) {
+
+                xEventGroupClearBits(
+                    plant_event_group,
+                    SOIL_VALID_BIT
+                );
+
+                opposite_count = 0;
+
+                ESP_LOGW(
+                    TAG,
+                    "Soil reading stale or invalid. Ignoring sample."
+                );
+
+                continue;
+            }
+
+            /* Publish the latest valid soil reading. */
+            latest_soil_adc = received_data.soil_moisture;
+            latest_soil_timestamp_us =
+                received_data.soil_timestamp_us;
+
+            xEventGroupSetBits(
+                plant_event_group,
+                SOIL_VALID_BIT
+            );
 
             const char *status =
                 get_moisture_status(received_data.soil_moisture);
 
-            if (received_data.dht_valid) {
+            /* Check DHT11 validity and freshness independently. */
+            int64_t dht_age_us =
+                now_us - received_data.dht_timestamp_us;
+
+            bool dht_fresh =
+                received_data.dht_valid &&
+                received_data.dht_timestamp_us > 0 &&
+                dht_age_us >= 0 &&
+                dht_age_us <=
+                    (int64_t)DHT_READING_MAX_AGE_MS * 1000;
+
+            if (dht_fresh) {
+                latest_temperature_c =
+                    received_data.temperature_c;
+                latest_humidity_pct =
+                    received_data.humidity_pct;
+                latest_dht_timestamp_us =
+                    received_data.dht_timestamp_us;
+                latest_dht_valid = true;
+
                 ESP_LOGI(
                     TAG,
-                    "Soil moisture ADC: %d | Status: %s | "
+                    "Soil ADC: %d | Status: %s | "
                     "Temp: %d C | Humidity: %d %%",
                     received_data.soil_moisture,
                     status,
@@ -977,25 +1069,22 @@ static void monitoring_task(void *pvParameters)
                     received_data.humidity_pct
                 );
             } else {
+                latest_dht_valid = false;
+
                 ESP_LOGI(
                     TAG,
-                    "Soil moisture ADC: %d | Status: %s | "
-                    "DHT11: no valid reading",
+                    "Soil ADC: %d | Status: %s | "
+                    "DHT11: unavailable or stale",
                     received_data.soil_moisture,
                     status
                 );
             }
 
-            latest_soil_adc = received_data.soil_moisture;
-            latest_temperature_c = received_data.temperature_c;
-            latest_humidity_pct = received_data.humidity_pct;
-            latest_dht_valid = received_data.dht_valid;
-
+            /* Confirm soil state using consecutive readings. */
             bool reading_dry =
                 received_data.soil_moisture > SOIL_DRY_THRESHOLD;
 
             if (reading_dry == confirmed_dry) {
-                /* Reading agrees with the confirmed state. */
                 opposite_count = 0;
             } else {
                 opposite_count++;
@@ -1011,13 +1100,46 @@ static void monitoring_task(void *pvParameters)
                     );
 
                     if (confirmed_dry) {
-                        xEventGroupClearBits(plant_event_group, SOIL_NOT_DRY_BIT);
-                        xEventGroupSetBits(plant_event_group, SOIL_DRY_BIT);
+                        xEventGroupClearBits(
+                            plant_event_group,
+                            SOIL_NOT_DRY_BIT
+                        );
+                        xEventGroupSetBits(
+                            plant_event_group,
+                            SOIL_DRY_BIT
+                        );
                     } else {
-                        xEventGroupClearBits(plant_event_group, SOIL_DRY_BIT);
-                        xEventGroupSetBits(plant_event_group, SOIL_NOT_DRY_BIT);
+                        xEventGroupClearBits(
+                            plant_event_group,
+                            SOIL_DRY_BIT
+                        );
+                        xEventGroupSetBits(
+                            plant_event_group,
+                            SOIL_NOT_DRY_BIT
+                        );
                     }
                 }
+            }
+
+        } else {
+            /* Queue timeout: check whether the last soil reading expired. */
+            int64_t now_us = esp_timer_get_time();
+
+            if (latest_soil_timestamp_us <= 0 ||
+                (now_us - latest_soil_timestamp_us) >
+                    (int64_t)SOIL_READING_MAX_AGE_MS * 1000) {
+
+                xEventGroupClearBits(
+                    plant_event_group,
+                    SOIL_VALID_BIT
+                );
+
+                opposite_count = 0;
+
+                ESP_LOGW(
+                    TAG,
+                    "No fresh soil reading received. Soil state marked invalid."
+                );
             }
         }
     }
@@ -1080,6 +1202,24 @@ static bool deliver_message(const char *message, EventBits_t must_stay_set)
 
     for (int attempt = 1; attempt <= MAX_SEND_ATTEMPTS; attempt++) {
 
+        /* Check required conditions before every delivery attempt. */
+        EventBits_t bits = xEventGroupGetBits(plant_event_group);
+
+        if ((bits & must_stay_set) != must_stay_set) {
+            ESP_LOGW(
+                TAG,
+                "Delivery cancelled: required condition is no longer valid."
+            );
+            break;
+        }
+
+        ESP_LOGI(
+            TAG,
+            "Notification delivery attempt %d of %d",
+            attempt,
+            MAX_SEND_ATTEMPTS
+        );
+
         /* Retry only channels that have not delivered successfully. */
         if (!telegram_ok) {
             telegram_ok = send_telegram_message(message);
@@ -1105,21 +1245,14 @@ static bool deliver_message(const char *message, EventBits_t must_stay_set)
         if (attempt < MAX_SEND_ATTEMPTS) {
             ESP_LOGW(
                 TAG,
-                "Pending channels (attempt %d of %d). "
-                "Telegram: %s, Gmail: %s, ntfy: %s, Discord: %s. "
-                "Retrying in %d s...",
-                attempt,
-                MAX_SEND_ATTEMPTS,
-                telegram_ok ? "OK" : "PENDING",
-                gmail_ok ? "OK" : "PENDING",
-                ntfy_ok ? "OK" : "PENDING",
-                discord_ok ? "OK" : "PENDING",
+                "Some notification channels failed. Retrying in %d seconds.",
                 SEND_RETRY_DELAY_MS / 1000
             );
 
             vTaskDelay(pdMS_TO_TICKS(SEND_RETRY_DELAY_MS));
 
-            EventBits_t bits = xEventGroupGetBits(plant_event_group);
+            /* Check conditions again before the next attempt. */
+            bits = xEventGroupGetBits(plant_event_group);
 
             if ((bits & must_stay_set) != must_stay_set) {
                 ESP_LOGW(
@@ -1136,8 +1269,7 @@ static bool deliver_message(const char *message, EventBits_t must_stay_set)
 
     ESP_LOGI(
         TAG,
-        "Message delivery result (Telegram: %s, Gmail: %s, "
-        "ntfy: %s, Discord: %s)",
+        "Delivery results: Telegram=%s, Gmail=%s, ntfy=%s, Discord=%s",
         telegram_ok ? "OK" : "FAILED",
         gmail_ok ? "OK" : "FAILED",
         ntfy_ok ? "OK" : "FAILED",
@@ -1145,17 +1277,22 @@ static bool deliver_message(const char *message, EventBits_t must_stay_set)
     );
 
     if (!delivered) {
-        ESP_LOGE(TAG, "Message was not delivered by any channel.");
+        ESP_LOGE(TAG, "Notification was not delivered to any channel.");
     }
 
     return delivered;
 }
+
 /* Notification Task */
 static void notification_task(void *pvParameters)
 {
     TickType_t last_alert_tick = 0;
     bool alert_sent_before = false;
     bool delivered_this_episode = false;
+    bool was_dry = false;
+    bool recovery_pending = false;
+    bool alert_handled_this_episode = false;
+
     char message[220];
     char environment[48];
     char timestamp[32];
@@ -1163,45 +1300,62 @@ static void notification_task(void *pvParameters)
     ESP_LOGI(TAG, "Notification task started");
 
     while (1) {
-        /* Wait until the soil is confirmed DRY. */
-        xEventGroupWaitBits(
-            plant_event_group,
-            SOIL_DRY_BIT,
-            pdFALSE,
-            pdTRUE,
-            portMAX_DELAY
-        );
 
-        delivered_this_episode = false;
+        EventBits_t bits = xEventGroupGetBits(plant_event_group);
 
-        ESP_LOGW(TAG, "ALERT: Soil is DRY! Water your plant.");
+        bool soil_dry = (bits & SOIL_DRY_BIT) != 0;
+        bool soil_valid = (bits & SOIL_VALID_BIT) != 0;
+        bool wifi_connected = (bits & WIFI_CONNECTED_BIT) != 0;
 
-        /* Wait until Wi-Fi is connected before sending alerts. */
-        EventBits_t wifi_bits = xEventGroupWaitBits(
-            plant_event_group,
-            WIFI_CONNECTED_BIT,
-            pdFALSE,
-            pdTRUE,
-            portMAX_DELAY
-        );
+        /* Handle entry into a new DRY episode. */
+        if (soil_dry && !was_dry) {
+            was_dry = true;
+            delivered_this_episode = false;
+            alert_handled_this_episode = false;
 
-        if ((wifi_bits & WIFI_CONNECTED_BIT) != 0) {
+            ESP_LOGW(TAG, "ALERT: Soil is confirmed DRY!");
+        }
+
+        /* Handle recovery from a DRY episode. */
+        if (!soil_dry && was_dry) {
+            was_dry = false;
+
+            ESP_LOGI(TAG, "Soil condition is no longer DRY.");
+
+            recovery_pending = delivered_this_episode;
+            delivered_this_episode = false;
+            alert_handled_this_episode = false;
+        }
+
+        /* Send the DRY alert when all required conditions are valid. */
+        if (soil_dry &&
+            soil_valid &&
+            wifi_connected &&
+            !alert_handled_this_episode) {
 
             TickType_t now = xTaskGetTickCount();
 
             if (alert_sent_before &&
-                (now - last_alert_tick) < pdMS_TO_TICKS(ALERT_COOLDOWN_MS)) {
+                (now - last_alert_tick) <
+                    pdMS_TO_TICKS(ALERT_COOLDOWN_MS)) {
+
+                TickType_t remaining =
+                    pdMS_TO_TICKS(ALERT_COOLDOWN_MS) -
+                    (now - last_alert_tick);
 
                 ESP_LOGW(
                     TAG,
-                    "Alert suppressed: cool-down active (%lu s left)",
-                    (unsigned long)((pdMS_TO_TICKS(ALERT_COOLDOWN_MS) -
-                                     (now - last_alert_tick)) /
-                                    configTICK_RATE_HZ)
+                    "Alert suppressed: cooldown active (%lu seconds remaining).",
+                    (unsigned long)(remaining / configTICK_RATE_HZ)
                 );
 
+                /* Do not repeatedly check this same DRY episode. */
+                alert_handled_this_episode = true;
+
             } else {
+
                 format_environment(environment, sizeof(environment));
+
                 wait_for_time_sync(15000);
                 format_timestamp(timestamp, sizeof(timestamp));
 
@@ -1209,8 +1363,7 @@ static void notification_task(void *pvParameters)
                     message,
                     sizeof(message),
                     "[%s] ALERT: Soil is DRY (ADC %d). Air: %s. Time: %s (UTC+8). "
-                    "Reason: %d consecutive readings above %d. "
-                    "Water your plant.",
+                    "Reason: %d consecutive readings above %d. Water your plant.",
                     PLANT_ID,
                     latest_soil_adc,
                     environment,
@@ -1221,68 +1374,61 @@ static void notification_task(void *pvParameters)
 
                 if (deliver_message(
                         message,
-                        SOIL_DRY_BIT | WIFI_CONNECTED_BIT)) {
+                        SOIL_DRY_BIT |
+                        SOIL_VALID_BIT |
+                        WIFI_CONNECTED_BIT)) {
+
                     last_alert_tick = xTaskGetTickCount();
                     alert_sent_before = true;
                     delivered_this_episode = true;
+                    alert_handled_this_episode = true;
+
                 } else {
                     ESP_LOGE(
                         TAG,
-                        "Alert NOT delivered. Cool-down not started."
+                        "Alert delivery failed or was cancelled. Will check conditions again."
                     );
                 }
             }
+        }
 
-        } else {
-            ESP_LOGW(
-                TAG,
-                "Notifications not sent: Wi-Fi is unavailable."
+        /* Send recovery only if the DRY alert was delivered. */
+        if (recovery_pending &&
+            soil_valid &&
+            wifi_connected) {
+
+            format_environment(environment, sizeof(environment));
+
+            wait_for_time_sync(15000);
+            format_timestamp(timestamp, sizeof(timestamp));
+
+            snprintf(
+                message,
+                sizeof(message),
+                "[%s] RECOVERY: Soil is no longer DRY (ADC %d). Air: %s. Time: %s (UTC+8). "
+                "Reason: %d consecutive readings at or below %d.",
+                PLANT_ID,
+                latest_soil_adc,
+                environment,
+                timestamp,
+                CONFIRM_READINGS,
+                SOIL_DRY_THRESHOLD
             );
-        }
 
-        /* Wait until the soil is confirmed no longer DRY. */
-        xEventGroupWaitBits(
-            plant_event_group,
-            SOIL_NOT_DRY_BIT,
-            pdTRUE,
-            pdTRUE,
-            portMAX_DELAY
-        );
-
-        ESP_LOGI(TAG, "Soil condition is no longer DRY.");
-
-        /* Recovery notice: only if this dry episode's alert was delivered. */
-        if (delivered_this_episode) {
-            if ((xEventGroupGetBits(plant_event_group) &
-                 WIFI_CONNECTED_BIT) != 0) {
-
-                format_environment(environment, sizeof(environment));
-                wait_for_time_sync(15000);
-                format_timestamp(timestamp, sizeof(timestamp));
-
-                snprintf(
+            if (!deliver_message(
                     message,
-                    sizeof(message),
-                    "[%s] RECOVERY: Soil is no longer DRY (ADC %d). Air: %s. Time: %s (UTC+8). "
-                    "Reason: %d consecutive readings at or below %d.",
-                    PLANT_ID,
-                    latest_soil_adc,
-                    environment,
-                    timestamp,
-                    CONFIRM_READINGS,
-                    SOIL_DRY_THRESHOLD
-                );
+                    SOIL_NOT_DRY_BIT |
+                    SOIL_VALID_BIT |
+                    WIFI_CONNECTED_BIT)) {
 
-                if (!deliver_message(message, WIFI_CONNECTED_BIT)) {
-                    ESP_LOGE(TAG, "Recovery notice NOT delivered.");
-                }
-            } else {
-                ESP_LOGW(
-                    TAG,
-                    "Recovery notice not sent: Wi-Fi is unavailable."
-                );
+                ESP_LOGE(TAG, "Recovery notice NOT delivered.");
             }
+
+            recovery_pending = false;
         }
+
+        /* Recheck sensor validity, soil state, and Wi-Fi every second. */
+        vTaskDelay(pdMS_TO_TICKS(1000));
     }
 }
 

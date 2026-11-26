@@ -29,3 +29,15 @@ include/ntfy_credentials.h
 
 # Discord credentials
 include/discord_credentials.h
+
+# Local diagnostic logs
+logs/
+
+# Temporary Gmail certificate troubleshooting files
+gts-root-r4.pem
+smtp-gmail-leaf.cer
+certutil-result.txt
+
+# Local backup files
+*.old
+*.before-x-removal
