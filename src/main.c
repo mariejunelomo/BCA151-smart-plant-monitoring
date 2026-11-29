@@ -1484,32 +1484,41 @@ void app_main(void)
     wifi_init_sta();
 
     /* Create FreeRTOS tasks. */
-    xTaskCreate(
-        sensor_task,
-        "sensor_task",
-        4096,
-        NULL,
-        5,
-        NULL
-    );
+    if (xTaskCreate(
+            sensor_task,
+            "sensor_task",
+            4096,
+            NULL,
+            5,
+            NULL
+        ) != pdPASS) {
+        ESP_LOGE(TAG, "Failed to create sensor_task");
+        ESP_ERROR_CHECK(ESP_FAIL);
+    }
 
-    xTaskCreate(
-        monitoring_task,
-        "monitoring_task",
-        4096,
-        NULL,
-        5,
-        NULL
-    );
+    if (xTaskCreate(
+            monitoring_task,
+            "monitoring_task",
+            4096,
+            NULL,
+            5,
+            NULL
+        ) != pdPASS) {
+        ESP_LOGE(TAG, "Failed to create monitoring_task");
+        ESP_ERROR_CHECK(ESP_FAIL);
+    }
 
-    xTaskCreate(
-        notification_task,
-        "notification_task",
-        6144,
-        NULL,
-        5,
-        NULL
-    );
+    if (xTaskCreate(
+            notification_task,
+            "notification_task",
+            6144,
+            NULL,
+            5,
+            NULL
+        ) != pdPASS) {
+        ESP_LOGE(TAG, "Failed to create notification_task");
+        ESP_ERROR_CHECK(ESP_FAIL);
+    }
 
     ESP_LOGI(TAG, "Smart Plant Monitoring System started");
 }
