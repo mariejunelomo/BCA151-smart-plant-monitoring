@@ -1,5 +1,5 @@
 idf_component_register(
-    SRCS "main.c" "dht11.c"
+    SRCS "main.c" "dht11.c" "plant_logic.c"
     INCLUDE_DIRS "." "../include"
     REQUIRES
         esp_wifi
