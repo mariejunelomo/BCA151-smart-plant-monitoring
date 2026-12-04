@@ -71,3 +71,15 @@ The Wi-Fi events are handled by the ESP-IDF event loop, not by a task of this pr
 | Phone hotspot (2.4 GHz) | Wi-Fi network that gives the ESP32 internet access |
 
 The potentiometer is used in place of a real soil probe. The code reads it the same way it would read an analog soil moisture sensor.
+
+## Pin Configuration
+
+| Device | Device pin | ESP32-S3 pin | Notes |
+|---|---|---|---|
+| Potentiometer (soil sensor) | Signal (middle pin) | GPIO4 | ADC1 channel 3, 12 dB attenuation |
+| Potentiometer (soil sensor) | Outer pins | 3V3 and GND | Power for the potentiometer |
+| DHT11 module | S (signal) | GPIO13 | Open-drain data line with the internal pull-up enabled |
+| DHT11 module | + (VCC) | 3V3 | Power |
+| DHT11 module | - (GND) | GND | Ground |
+
+GPIO43 and GPIO44 are used by the USB console, so nothing else is connected to them.
