@@ -48,8 +48,6 @@ static const char *TAG = "plant";
 #define WIFI_CONNECTED_BIT BIT2
 #define SOIL_VALID_BIT BIT3
 
-#define SOIL_DRY_THRESHOLD 3000
-#define CONFIRM_READINGS 3
 #define ALERT_COOLDOWN_MS 900000   /* FINAL: 15 minutes */
 #define MAX_SEND_ATTEMPTS 3
 #define SEND_RETRY_DELAY_MS 10000
@@ -954,27 +952,13 @@ static void sensor_task(void *pvParameters)
     }
 }
 
-/* Classify soil moisture using temporary ADC thresholds. */
-static const char *get_moisture_status(int adc_value)
-{
-    if (adc_value > 3000) {
-        return "DRY";
-    } else if (adc_value >= 1500) {
-        return "NORMAL";
-    } else {
-        return "WET";
-    }
-}
-
-
-
 /* Monitoring Task */
 static void monitoring_task(void *pvParameters)
 {
     sensor_data_t received_data;
+    plant_state_t soil_state;
 
-    bool confirmed_dry = false;
-    int opposite_count = 0;
+    plant_state_init(&soil_state);
 
     ESP_LOGI(TAG, "Monitoring task started");
 
@@ -994,7 +978,7 @@ static void monitoring_task(void *pvParameters)
                     SOIL_VALID_BIT
                 );
 
-                opposite_count = 0;
+                plant_state_reset_count(&soil_state);
 
                 ESP_LOGW(
                     TAG,
@@ -1018,7 +1002,7 @@ static void monitoring_task(void *pvParameters)
                     SOIL_VALID_BIT
                 );
 
-                opposite_count = 0;
+                plant_state_reset_count(&soil_state);
 
                 ESP_LOGW(
                     TAG,
@@ -1039,7 +1023,7 @@ static void monitoring_task(void *pvParameters)
             );
 
             const char *status =
-                get_moisture_status(received_data.soil_moisture);
+                plant_moisture_status(received_data.soil_moisture);
 
             /* Check DHT11 validity and freshness independently. */
             int64_t dht_age_us =
@@ -1084,42 +1068,33 @@ static void monitoring_task(void *pvParameters)
 
             /* Confirm soil state using consecutive readings. */
             bool reading_dry =
-                received_data.soil_moisture > SOIL_DRY_THRESHOLD;
+                plant_reading_is_dry(received_data.soil_moisture);
 
-            if (reading_dry == confirmed_dry) {
-                opposite_count = 0;
-            } else {
-                opposite_count++;
+            if (plant_state_update(&soil_state, reading_dry)) {
+                ESP_LOGI(
+                    TAG,
+                    "Confirmed state change: %s",
+                    soil_state.confirmed_dry ? "DRY" : "NOT DRY"
+                );
 
-                if (opposite_count >= CONFIRM_READINGS) {
-                    confirmed_dry = reading_dry;
-                    opposite_count = 0;
-
-                    ESP_LOGI(
-                        TAG,
-                        "Confirmed state change: %s",
-                        confirmed_dry ? "DRY" : "NOT DRY"
+                if (soil_state.confirmed_dry) {
+                    xEventGroupClearBits(
+                        plant_event_group,
+                        SOIL_NOT_DRY_BIT
                     );
-
-                    if (confirmed_dry) {
-                        xEventGroupClearBits(
-                            plant_event_group,
-                            SOIL_NOT_DRY_BIT
-                        );
-                        xEventGroupSetBits(
-                            plant_event_group,
-                            SOIL_DRY_BIT
-                        );
-                    } else {
-                        xEventGroupClearBits(
-                            plant_event_group,
-                            SOIL_DRY_BIT
-                        );
-                        xEventGroupSetBits(
-                            plant_event_group,
-                            SOIL_NOT_DRY_BIT
-                        );
-                    }
+                    xEventGroupSetBits(
+                        plant_event_group,
+                        SOIL_DRY_BIT
+                    );
+                } else {
+                    xEventGroupClearBits(
+                        plant_event_group,
+                        SOIL_DRY_BIT
+                    );
+                    xEventGroupSetBits(
+                        plant_event_group,
+                        SOIL_NOT_DRY_BIT
+                    );
                 }
             }
 
@@ -1136,7 +1111,7 @@ static void monitoring_task(void *pvParameters)
                     SOIL_VALID_BIT
                 );
 
-                opposite_count = 0;
+                plant_state_reset_count(&soil_state);
 
                 ESP_LOGW(
                     TAG,
@@ -1172,24 +1147,6 @@ static void format_timestamp(char *buffer, size_t size)
     localtime_r(&now, &local_time);
     strftime(buffer, size, "%Y-%m-%d %H:%M:%S", &local_time);
 }
-
-/* Describe the latest DHT11 reading for use in messages. */
-static void format_environment(char *buffer, size_t size)
-{
-    if (latest_dht_valid) {
-        snprintf(
-            buffer,
-            size,
-            "%d C, %d %% humidity",
-            latest_temperature_c,
-            latest_humidity_pct
-        );
-    } else {
-        snprintf(buffer, size, "unavailable (sensor error)");
-    }
-}
-
-
 
 /* Send one message to Telegram, Gmail, ntfy, and Discord.
  * Each successful channel is skipped during subsequent retries.
@@ -1295,7 +1252,7 @@ static void notification_task(void *pvParameters)
     bool recovery_pending = false;
     bool alert_handled_this_episode = false;
 
-    char message[220];
+    char message[256];
     char environment[48];
     char timestamp[32];
 
@@ -1356,25 +1313,30 @@ static void notification_task(void *pvParameters)
 
             } else {
 
-                format_environment(environment, sizeof(environment));
+                plant_format_environment(
+                        environment,
+                        sizeof(environment),
+                        latest_dht_valid,
+                        latest_temperature_c,
+                        latest_humidity_pct
+                );
 
                 wait_for_time_sync(15000);
                 format_timestamp(timestamp, sizeof(timestamp));
 
-                snprintf(
+                int message_length = plant_format_alert(
                     message,
                     sizeof(message),
-                    "[%s] ALERT: Soil is DRY (ADC %d). Air: %s. Time: %s (UTC+8). "
-                    "Reason: %d consecutive readings above %d. Water your plant.",
                     PLANT_ID,
                     latest_soil_adc,
                     environment,
-                    timestamp,
-                    CONFIRM_READINGS,
-                    SOIL_DRY_THRESHOLD
+                    timestamp
                 );
 
-                if (deliver_message(
+                if (message_length < 0) {
+                    ESP_LOGE(TAG, "Failed to format alert message.");
+
+                } else if (deliver_message(
                         message,
                         SOIL_DRY_BIT |
                         SOIL_VALID_BIT |
@@ -1399,25 +1361,29 @@ static void notification_task(void *pvParameters)
             soil_valid &&
             wifi_connected) {
 
-            format_environment(environment, sizeof(environment));
-
+            plant_format_environment(
+                environment,
+                sizeof(environment),
+                latest_dht_valid,
+                latest_temperature_c,
+                latest_humidity_pct
+            );
             wait_for_time_sync(15000);
             format_timestamp(timestamp, sizeof(timestamp));
 
-            snprintf(
+            int message_length = plant_format_recovery(
                 message,
                 sizeof(message),
-                "[%s] RECOVERY: Soil is no longer DRY (ADC %d). Air: %s. Time: %s (UTC+8). "
-                "Reason: %d consecutive readings at or below %d.",
                 PLANT_ID,
                 latest_soil_adc,
                 environment,
-                timestamp,
-                CONFIRM_READINGS,
-                SOIL_DRY_THRESHOLD
+                timestamp
             );
 
-            if (!deliver_message(
+            if (message_length < 0) {
+                ESP_LOGE(TAG, "Failed to format recovery message.");
+
+            } else if (!deliver_message(
                     message,
                     SOIL_NOT_DRY_BIT |
                     SOIL_VALID_BIT |
