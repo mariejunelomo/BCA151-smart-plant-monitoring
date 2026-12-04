@@ -344,3 +344,24 @@ The system was tested on the real ESP32-S3 board. The potentiometer was turned t
 The log of the cooldown test is saved in `docs/results/test-c-cooldown-suppression.log`.
 
 Messages for the dry alert include the plant name, the ADC value, the temperature and humidity, a time stamp in UTC+8 and the reason for the alert.
+
+## Engineering Decisions
+
+| Decision | Reason |
+|---|---|
+| Three FreeRTOS tasks (sense, monitor, notify) | Each task has one job, so a slow network send never delays the sensor readings |
+| A queue between `sensor_task` and `monitoring_task` | Passes every sample safely from one task to the other, including failure reports |
+| An event group for the soil and Wi-Fi state | The notification task can check several conditions at once and cancel a delivery if one of them changes |
+| Soil state confirmed by 3 consecutive readings | One noisy reading cannot trigger or clear an alert |
+| Stale and invalid readings are rejected | An old or failed reading is never used to decide an alert |
+| 15-minute cooldown between alerts | Stops the same dry soil from sending repeated messages |
+| Up to 3 attempts per channel, and a channel that worked is not repeated | One failing service does not block the others, and nobody gets duplicate messages |
+| Recovery message only after a delivered alert | The user is told the soil recovered only if they were told it was dry |
+| Potentiometer used as the soil input | Dry and wet soil can be simulated by turning the knob, so the alert logic can be tested without real soil |
+| DHT11 module (3-pin) with a custom driver | The 3-pin module has its pull-up resistor on the board, so it needs no extra parts |
+| Telegram, Gmail, ntfy and Discord as the notification channels | WhatsApp and X were removed from the original plan |
+| Gmail sent over SMTP with TLS and an App Password | The ESP32 talks to the mail server directly, with a pinned root certificate in `gmail_root_ca.h` |
+| Credentials kept in header files listed in `.gitignore` | Passwords and tokens never reach GitHub |
+| `notification_task` stack raised to 12288 bytes | The Discord message buffer made the original 6144 bytes overflow |
+| Wi-Fi power save turned off with `esp_wifi_set_ps(WIFI_PS_NONE)` | The phone hotspot connection dropped while power save was on |
+| `CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_CROSS_SIGNED_VERIFY=y` | Discord's certificate chain is cross-signed, and verification failed without this setting |
