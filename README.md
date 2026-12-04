@@ -83,3 +83,29 @@ The potentiometer is used in place of a real soil probe. The code reads it the s
 | DHT11 module | - (GND) | GND | Ground |
 
 GPIO43 and GPIO44 are used by the USB console, so nothing else is connected to them.
+
+## Task Design
+
+### sensor_task
+
+- Runs every 1 second, using `vTaskDelayUntil` so the timing stays even
+- Reads the soil ADC on every cycle
+- Reads the DHT11 once every 5 cycles
+- Marks a reading as invalid if the ADC read or the DHT11 read fails
+- Sends every sample, including failure reports, to `sensor_queue`
+
+### monitoring_task
+
+- Waits up to 1 second for a sample from `sensor_queue`
+- Rejects soil readings that are invalid or older than 3 seconds
+- Accepts DHT11 readings only if they are less than 15 seconds old
+- Compares each reading with the dry threshold (ADC above 3000)
+- Changes the confirmed soil state only after 3 consecutive readings disagree with the current state
+- Sets the soil dry, soil not dry and soil valid bits in `plant_event_group`
+
+### notification_task
+
+- Checks `plant_event_group` once every second
+- Starts a new dry episode when the soil is confirmed dry
+- Sends the dry alert only when the soil reading is valid and Wi-Fi is connected
+- Blocks a new alert for 15 minutes after the
