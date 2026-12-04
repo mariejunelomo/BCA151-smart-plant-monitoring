@@ -163,42 +163,58 @@ Other rules:
 
 ## Repository Structure
 
-```
+```text
 BCA151-smart-plant-monitoring/
 ├── .vscode/
 │   └── extensions.json
 ├── docs/
-│   └── results/
-│       └── test-c-cooldown-suppression.log
+│   ├── results/
+│   │   ├── hardware-integration-test.log
+│   │   ├── test-c-cooldown-suppression.log
+│   │   └── unit-test-results.txt
+│   ├── technical-report.pdf
+│   └── test-plan.md
 ├── include/
 │   └── gmail_root_ca.h
 ├── src/
 │   ├── CMakeLists.txt
 │   ├── dht11.c
 │   ├── dht11.h
-│   └── main.c
+│   ├── main.c
+│   ├── plant_logic.c
+│   └── plant_logic.h
+├── test/
+│   └── test_plant_logic.c
 ├── .gitignore
 ├── CMakeLists.txt
+├── config.example
 ├── partitions.csv
 ├── platformio.ini
 ├── README.md
+├── sdkconfig.defaults
 └── sdkconfig.esp32-s3-devkitc-1
 ```
 
 | File or folder | Purpose |
 |---|---|
-| `src/main.c` | Main application: tasks, Wi-Fi, NTP, alert logic and the four notification senders |
-| `src/dht11.c`, `src/dht11.h` | DHT11 driver |
-| `include/gmail_root_ca.h` | Public root certificate used for the Gmail SMTP connection |
-| `docs/results/` | Saved serial logs from tests (for example the cooldown test) |
-| `platformio.ini` | PlatformIO project settings for the ESP32-S3 board |
-| `sdkconfig.esp32-s3-devkitc-1` | ESP-IDF build settings for this board |
-| `partitions.csv` | Flash partition table |
-| `CMakeLists.txt`, `src/CMakeLists.txt` | ESP-IDF build files |
+| `src/main.c` | Main application: FreeRTOS tasks, Wi-Fi, NTP, sensor monitoring and notification services |
+| `src/dht11.c`, `src/dht11.h` | DHT11 sensor driver |
+| `src/plant_logic.c`, `src/plant_logic.h` | Soil-status classification, consecutive-reading confirmation and message formatting |
+| `test/test_plant_logic.c` | Host-native automated unit tests |
+| `docs/test-plan.md` | Test cases and verification checklist |
+| `docs/results/` | Saved unit-test, cooldown and hardware integration results |
+| `docs/technical-report.pdf` | Project technical report |
+| `include/gmail_root_ca.h` | Public root certificate used for Gmail SMTP |
+| `config.example` | Example configuration showing required credential settings |
+| `platformio.ini` | PlatformIO project and ESP32-S3 settings |
+| `sdkconfig.defaults` | Default ESP-IDF configuration |
+| `sdkconfig.esp32-s3-devkitc-1` | Board-specific ESP-IDF build configuration |
+| `partitions.csv` | ESP32 flash partition table |
+| `CMakeLists.txt`, `src/CMakeLists.txt` | ESP-IDF build configuration files |
 | `.vscode/extensions.json` | Recommended VS Code extensions |
-| `.gitignore` | Keeps credential files and build output out of the repository |
+| `.gitignore` | Excludes credentials, generated files and local build artifacts |
 
-The credential files (`wifi_credentials.h`, `telegram_credentials.h`, `gmail_credentials.h`, `ntfy_credentials.h` and `discord_credentials.h`) are kept only on the local computer. They are listed in `.gitignore`, so they are not on GitHub.
+The Wi-Fi, Telegram, Gmail, ntfy and Discord credential headers are stored locally and excluded from Git using `.gitignore`. They must be configured on each development computer. Never upload these credential files to GitHub.
 
 ## Getting Started
 
