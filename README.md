@@ -108,4 +108,8 @@ GPIO43 and GPIO44 are used by the USB console, so nothing else is connected to t
 - Checks `plant_event_group` once every second
 - Starts a new dry episode when the soil is confirmed dry
 - Sends the dry alert only when the soil reading is valid and Wi-Fi is connected
-- Blocks a new alert for 15 minutes after the
+- Blocks a new alert for 15 minutes after the last one (cooldown)
+- Tries each channel up to 3 times, 10 seconds apart, and skips a channel that already worked
+- Cancels a delivery if the soil state, the soil validity or Wi-Fi changes during the attempt
+- Sends a recovery message only if the dry alert was delivered
+- Waits up to 15 seconds for NTP time before stamping a message
