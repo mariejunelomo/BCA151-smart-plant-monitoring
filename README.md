@@ -390,3 +390,20 @@ Messages for the dry alert include the plant name, the ADC value, the temperatur
 - Keep the tokens and keys in secure storage instead of compiling them into the firmware
 - Add automated unit tests for the alert logic and the DHT11 driver
 - Monitor several plants with several sensors, and add a web dashboard with a history of the readings
+
+## References and Acknowledgments
+
+### References
+
+- Espressif Systems. ESP-IDF Programming Guide. https://docs.espressif.com/projects/esp-idf/
+- FreeRTOS documentation. https://www.freertos.org/
+- PlatformIO documentation. https://docs.platformio.org/
+- Telegram Bot API. https://core.telegram.org/bots/api
+- ntfy documentation. https://docs.ntfy.sh/
+- Discord webhooks documentation. https://discord.com/developers/docs/resources/webhook
+- DHT11 temperature and humidity sensor datasheet
+
+### Acknowledgments
+
+- Course instructor: Asst. Prof. Paul Rodolf P. Castor, M.Sc., for the project requirements and the required README structure
+- Claude (an AI assistant by Anthropic) was used to help troubleshoot problems during testing and to help draft this README
