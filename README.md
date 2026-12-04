@@ -405,3 +405,11 @@ Messages for the dry alert include the plant name, the ADC value, the temperatur
 
 - Course instructor: Asst. Prof. Paul Rodolf P. Castor, M.Sc., for the project requirements and the required README structure
 - Claude (an AI assistant by Anthropic) was used to help troubleshoot problems during testing and to help draft this README
+
+### Group Members
+
+- Marie June Lomo
+- Kate Alexia Pansoy
+- Ivan Lindel Hayahay
+
+Section B186
