@@ -113,3 +113,28 @@ GPIO43 and GPIO44 are used by the USB console, so nothing else is connected to t
 - Cancels a delivery if the soil state, the soil validity or Wi-Fi changes during the attempt
 - Sends a recovery message only if the dry alert was delivered
 - Waits up to 15 seconds for NTP time before stamping a message
+
+## Inter-Task Communication
+
+### Queue
+
+`sensor_queue` holds up to 5 `sensor_data_t` items. `sensor_task` sends to it and `monitoring_task` receives from it. Each item contains:
+
+- the soil ADC value and whether it is valid
+- the temperature and humidity and whether they are valid
+- a timestamp for the soil reading and one for the DHT11 reading
+
+### Event group
+
+`plant_event_group` carries the shared state between tasks:
+
+| Bit | Name | Set by | Meaning |
+|---|---|---|---|
+| BIT0 | `SOIL_DRY_BIT` | `monitoring_task` | Soil is confirmed dry |
+| BIT1 | `SOIL_NOT_DRY_BIT` | `monitoring_task` | Soil is confirmed not dry |
+| BIT2 | `WIFI_CONNECTED_BIT` | Wi-Fi event handler | Wi-Fi has an IP address |
+| BIT3 | `SOIL_VALID_BIT` | `monitoring_task` | The latest soil reading is valid and fresh |
+
+### Shared variables
+
+`monitoring_task` also stores the latest soil, temperature and humidity values in variables that `notification_task` reads when it builds a message. These variables are not protected by a mutex, because each one is written by only one task.
