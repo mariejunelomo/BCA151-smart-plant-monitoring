@@ -42,3 +42,20 @@ Wi-Fi + NTP time ---------------------------------------------------------------
 1. **Sensing:** `sensor_task` reads the soil ADC every second and the DHT11 every 5 seconds.
 2. **Processing:** `monitoring_task` validates each reading and confirms the soil state after 3 consecutive readings.
 3. **Notification:** `notification_task` waits for a confirmed DRY state and a Wi-Fi connection, then sends the alert to all four services.
+
+## FreeRTOS Architecture
+
+The application uses three FreeRTOS tasks, one queue and one event group. All three tasks run at the same priority (5).
+
+| Task | Stack size | Priority | Role |
+|---|---|---|---|
+| `sensor_task` | 4096 bytes | 5 | Reads the soil ADC and the DHT11 and sends the data to the queue |
+| `monitoring_task` | 4096 bytes | 5 | Validates readings and confirms the soil state |
+| `notification_task` | 12288 bytes | 5 | Sends the alerts and recovery messages |
+
+| Object | Type | Purpose |
+|---|---|---|
+| `sensor_queue` | Queue (5 items) | Carries sensor readings from `sensor_task` to `monitoring_task` |
+| `plant_event_group` | Event group | Shares the soil state and the Wi-Fi state between tasks |
+
+The Wi-Fi events are handled by the ESP-IDF event loop, not by a task of this project. `sensor_task` uses `vTaskDelayUntil` so that readings stay evenly spaced at 1 second.
