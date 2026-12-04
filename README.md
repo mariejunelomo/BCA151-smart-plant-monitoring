@@ -294,13 +294,25 @@ pio run -t upload -t monitor
 
 ## Unit Testing
 
-No separate automated unit test suite (for example with Unity) was written for this project. The logic was checked through functional tests on the real ESP32-S3 board, described in the Functional Verification section.
+The project includes a host-native automated unit test suite for the shared plant logic module. The tests use GCC and can run on a computer without an ESP32 board.
 
-Some checks are built into the code itself:
+The test source is `test/test_plant_logic.c`, and the logic being tested is implemented in `src/plant_logic.c`.
 
-- The DHT11 driver verifies the checksum of every reading and rejects values outside a plausible range (humidity above 100 % or temperature above 60 C)
-- `sensor_task` marks a sample as invalid if the ADC or the DHT11 read fails
-- `monitoring_task` rejects soil readings that are invalid or older than 3 seconds
+The test suite covers:
+
+- Soil status classification at ADC boundary values
+- Dry-reading detection using the configured threshold
+- Three-consecutive-reading confirmation of DRY and NOT_DRY states
+- Resetting the consecutive-reading counter when readings change
+- Valid and invalid environment message formatting
+- Exact dry alert and recovery message formatting
+- Handling of insufficient output-buffer sizes
+
+**Test result:** 36 tests passed, 0 failed.
+
+The recorded output is saved in `docs/results/unit-test-results.txt`.
+
+These tests verify the shared logic independently of the ESP32 hardware. Hardware-dependent functions, sensor drivers and network notification services are verified separately through the functional and hardware integration tests.
 
 ## Static Code Analysis
 
