@@ -303,3 +303,25 @@ Some checks are built into the code itself:
 - The DHT11 driver verifies the checksum of every reading and rejects values outside a plausible range (humidity above 100 % or temperature above 60 C)
 - `sensor_task` marks a sample as invalid if the ADC or the DHT11 read fails
 - `monitoring_task` rejects soil readings that are invalid or older than 3 seconds
+
+## Static Code Analysis
+
+Static analysis was run with the PlatformIO code checker (cppcheck):
+
+```
+pio check
+```
+
+| Severity | Findings |
+|---|---|
+| High | 0 |
+| Medium | 0 |
+| Low | 3 |
+
+The result was **PASSED**. The 3 low-severity findings are all `unusedFunction` style warnings and are false positives:
+
+| Function | Why it is reported | Why it is a false positive |
+|---|---|---|
+| `dht11_init` | Defined in `dht11.c` but called from `main.c` | cppcheck looked at the files one at a time |
+| `dht11_read` | Defined in `dht11.c` but called from `main.c` | cppcheck looked at the files one at a time |
+| `app_main` | Never called by the project code | ESP-IDF calls it at startup |
