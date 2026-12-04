@@ -883,7 +883,8 @@ static void wifi_init_sta(void)
 
     /* Start Wi-Fi. */
     ESP_ERROR_CHECK(esp_wifi_start());
-
+    ESP_ERROR_CHECK(esp_wifi_set_ps(WIFI_PS_NONE));
+    
     ESP_LOGI(TAG, "Wi-Fi initialization completed.");
 }
 
@@ -1511,7 +1512,7 @@ void app_main(void)
     if (xTaskCreate(
             notification_task,
             "notification_task",
-            6144,
+            12288,
             NULL,
             5,
             NULL
