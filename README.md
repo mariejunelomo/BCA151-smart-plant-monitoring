@@ -378,3 +378,15 @@ Messages for the dry alert include the plant name, the ADC value, the temperatur
 - A dry episode that starts within 15 minutes of the last alert gets no new alert, because of the cooldown
 - The shared sensor variables are not protected by a mutex, which is acceptable here because each is written by one task
 - There are no automated unit tests, and the system monitors a single plant
+
+## Future Improvements
+
+- Replace the potentiometer with a real capacitive soil moisture sensor and calibrate the dry and wet thresholds with real soil
+- Upgrade the DHT11 to a DHT22 for better accuracy
+- Add a small display or LEDs that show the plant status without a phone
+- Add a pump or valve that waters the plant automatically when the soil is dry
+- Store alerts in flash memory when Wi-Fi is down and send them when the connection returns
+- Add a Wi-Fi setup page (such as WiFiManager) so the network name and password can be changed without rebuilding
+- Keep the tokens and keys in secure storage instead of compiling them into the firmware
+- Add automated unit tests for the alert logic and the DHT11 driver
+- Monitor several plants with several sensors, and add a web dashboard with a history of the readings
