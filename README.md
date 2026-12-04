@@ -15,3 +15,14 @@ The Smart Plant Monitoring System is an embedded project built on an ESP32-S3 us
 - A recovery message when the soil is no longer dry
 - Time synchronized over NTP, with messages stamped in UTC+8
 - Wi-Fi reconnects automatically if the connection drops
+
+## Learning Objectives
+
+- Design a multitasking embedded application with FreeRTOS tasks
+- Share data safely between tasks using a queue and an event group
+- Read an analog sensor with the ESP32 ADC and a digital sensor (DHT11) with a custom driver
+- Connect an ESP32 to Wi-Fi and synchronize its clock with NTP
+- Send notifications to Telegram, Gmail (SMTP over TLS), ntfy and Discord over HTTPS
+- Handle failures with retries, cooldowns and validity checks on sensor readings
+- Debug real problems such as a stack overflow, a certificate error and an unstable Wi-Fi link
+- Document an embedded project and keep it in version control with a commit for each change
