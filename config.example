@@ -1,0 +1,23 @@
+# config.example
+# Placeholders only. No real secrets.
+# Create each of these files in the "include" folder with your own values.
+# The real files are listed in .gitignore and must never be committed.
+
+# ---- include/wifi_credentials.h ----
+#define WIFI_SSID "your-wifi-name"
+#define WIFI_PASSWORD "your-wifi-password"
+
+# ---- include/telegram_credentials.h ----
+#define TELEGRAM_BOT_TOKEN "your-bot-token"
+#define TELEGRAM_CHAT_ID "your-chat-id"
+
+# ---- include/gmail_credentials.h ----
+#define GMAIL_SENDER_EMAIL "sender@gmail.com"
+#define GMAIL_APP_PASSWORD "your-app-password"
+#define GMAIL_RECIPIENT_EMAIL "recipient@example.com"
+
+# ---- include/ntfy_credentials.h ----
+#define NTFY_TOPIC "your-topic-name"
+
+# ---- include/discord_credentials.h ----
+#define DISCORD_WEBHOOK_URL "https://discord.com/api/webhooks/your-webhook"
