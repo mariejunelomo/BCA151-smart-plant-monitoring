@@ -36,6 +36,7 @@
 #include "ntfy_credentials.h"
 #include "discord_credentials.h"
 #include "dht11.h"
+#include "plant_logic.h"
 
 static const char *TAG = "plant";
 
@@ -884,7 +885,7 @@ static void wifi_init_sta(void)
     /* Start Wi-Fi. */
     ESP_ERROR_CHECK(esp_wifi_start());
     ESP_ERROR_CHECK(esp_wifi_set_ps(WIFI_PS_NONE));
-    
+
     ESP_LOGI(TAG, "Wi-Fi initialization completed.");
 }
 
