@@ -162,3 +162,42 @@ Other rules:
 - An invalid or stale soil reading resets the count of consecutive readings.
 - When the state goes from DRY back to NOT_DRY, a recovery message is sent only if the dry alert was delivered.
 - The labels WET (below 1500), NORMAL (1500 to 3000) and DRY (above 3000) appear in the serial log for display. Only the dry threshold of 3000 changes the state.
+
+## Repository Structure
+
+```
+BCA151-smart-plant-monitoring/
+├── .vscode/
+│   └── extensions.json
+├── docs/
+│   └── results/
+│       └── test-c-cooldown-suppression.log
+├── include/
+│   └── gmail_root_ca.h
+├── src/
+│   ├── CMakeLists.txt
+│   ├── dht11.c
+│   ├── dht11.h
+│   └── main.c
+├── .gitignore
+├── CMakeLists.txt
+├── partitions.csv
+├── platformio.ini
+├── README.md
+└── sdkconfig.esp32-s3-devkitc-1
+```
+
+| File or folder | Purpose |
+|---|---|
+| `src/main.c` | Main application: tasks, Wi-Fi, NTP, alert logic and the four notification senders |
+| `src/dht11.c`, `src/dht11.h` | DHT11 driver |
+| `include/gmail_root_ca.h` | Public root certificate used for the Gmail SMTP connection |
+| `docs/results/` | Saved serial logs from tests (for example the cooldown test) |
+| `platformio.ini` | PlatformIO project settings for the ESP32-S3 board |
+| `sdkconfig.esp32-s3-devkitc-1` | ESP-IDF build settings for this board |
+| `partitions.csv` | Flash partition table |
+| `CMakeLists.txt`, `src/CMakeLists.txt` | ESP-IDF build files |
+| `.vscode/extensions.json` | Recommended VS Code extensions |
+| `.gitignore` | Keeps credential files and build output out of the repository |
+
+The credential files (`wifi_credentials.h`, `telegram_credentials.h`, `gmail_credentials.h`, `ntfy_credentials.h` and `discord_credentials.h`) are kept only on the local computer. They are listed in `.gitignore`, so they are not on GitHub.
