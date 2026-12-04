@@ -411,10 +411,10 @@ Messages include the plant name, ADC value, available temperature and humidity r
 - Alerts need Wi-Fi and internet access. If the connection is lost, no alert can be sent until it returns
 - The ESP32 supports only 2.4 GHz Wi-Fi, so a 5 GHz network cannot be used
 - Wi-Fi name, password, tokens and keys are compiled into the firmware through header files, so changing them needs a rebuild and an upload
-- Messages are limited by fixed-size buffers in the code (220 characters for the message text)
+- Messages are limited by fixed-size buffers in the code (256 characters for the message text)
 - A dry episode that starts within 15 minutes of the last alert gets no new alert, because of the cooldown
 - The shared sensor variables are not protected by a mutex, which is acceptable here because each is written by one task
-- There are no automated unit tests, and the system monitors a single plant
+- The system currently monitors a single plant
 
 ## Future Improvements
 
@@ -425,7 +425,7 @@ Messages include the plant name, ADC value, available temperature and humidity r
 - Store alerts in flash memory when Wi-Fi is down and send them when the connection returns
 - Add a Wi-Fi setup page (such as WiFiManager) so the network name and password can be changed without rebuilding
 - Keep the tokens and keys in secure storage instead of compiling them into the firmware
-- Add automated unit tests for the alert logic and the DHT11 driver
+- Expand the automated unit tests to cover additional hardware-independent logic
 - Monitor several plants with several sensors, and add a web dashboard with a history of the readings
 
 ## References and Acknowledgments
