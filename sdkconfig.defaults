@@ -1,0 +1,6 @@
+# Default build settings for the Smart Plant Monitoring System.
+# TLS certificate verification stays enabled for every HTTPS and SMTP connection.
+CONFIG_MBEDTLS_CERTIFICATE_BUNDLE=y
+CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_DEFAULT_FULL=y
+# Needed for Discord, whose certificate chain ends in a cross-signed root.
+CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_CROSS_SIGNED_VERIFY=y
