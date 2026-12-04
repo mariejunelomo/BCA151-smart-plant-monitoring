@@ -338,22 +338,49 @@ The result was **PASSED**. The 3 low-severity findings are all `unusedFunction` 
 
 ## Functional Verification
 
-The system was tested on the real ESP32-S3 board. The potentiometer was turned to the dry end (ADC about 4095) and to the wet end (ADC near 0) to simulate dry and wet soil, and the results were read from the serial monitor.
+The system was tested on the real ESP32-S3 board. The B10K potentiometer was turned to simulate dry and wet soil conditions, and the DHT11 provided air temperature and humidity readings. Results were observed through the serial monitor.
 
 | Test | Expected result | Result |
 |---|---|---|
 | Soil reading | ADC value changes when the potentiometer is turned | Passed. Values from 0 to 4095 were read |
-| DHT11 reading | Temperature and humidity are printed | Passed. About 24 to 28 C and 41 to 54 % humidity |
-| Wi-Fi connection | The board connects to the hotspot and gets an IP address | Passed. After a disconnect it reconnected by itself |
+| DHT11 reading | Temperature and humidity are printed | Passed. Readings were observed during hardware testing |
+| Wi-Fi connection | The board connects to the hotspot and gets an IP address | Passed. Wi-Fi connection was established |
 | Time sync | The clock is set over NTP | Passed. `Time synchronized with NTP server` was logged |
 | Dry detection | The state changes to DRY after 3 consecutive readings above 3000 | Passed. `Confirmed state change: DRY` was logged |
-| Dry alert | The alert is sent to all four channels | Passed. `Delivery results: Telegram=OK, Gmail=OK, ntfy=OK, Discord=OK` |
-| Recovery | A recovery message is sent after the soil is no longer dry | Passed. `Confirmed state change: NOT DRY` was followed by the recovery message on all four channels |
+| Dry alert | The alert is sent to all four channels | Passed. Telegram, Gmail, ntfy and Discord all reported successful delivery |
+| Recovery | A recovery message is sent after the soil is no longer dry | Passed. `Confirmed state change: NOT DRY` was followed by successful delivery to all four channels |
 | Cooldown | A second alert is held back during the cooldown | Passed. The saved log shows `Alert suppressed: cool-down active (14 s left)` |
 
-The log of the cooldown test is saved in `docs/results/test-c-cooldown-suppression.log`.
+The cooldown test log is saved in `docs/results/test-c-cooldown-suppression.log`.
 
-Messages for the dry alert include the plant name, the ADC value, the temperature and humidity, a time stamp in UTC+8 and the reason for the alert.
+### Hardware Integration Test
+
+After integrating the shared plant logic module into the firmware, the system was uploaded and tested again on the ESP32-S3 board.
+
+The serial output confirmed:
+
+- ESP32-S3 booted successfully
+- Wi-Fi connected and obtained an IP address
+- NTP time synchronization succeeded
+- The sensor, monitoring and notification tasks started
+- DHT11 temperature and humidity readings were received
+- Potentiometer readings changed between WET, NORMAL and DRY classifications
+- The monitoring task confirmed DRY after three consecutive dry readings
+- The dry alert was successfully delivered through Telegram, Gmail, ntfy and Discord
+- The monitoring task confirmed NOT_DRY after three consecutive non-dry readings
+- The recovery message was successfully delivered through all four notification channels
+
+The serial log recorded:
+
+`Delivery results: Telegram=OK, Gmail=OK, ntfy=OK, Discord=OK`
+
+This result was observed for both the dry alert and the recovery notification.
+
+The complete serial output is saved in `docs/results/hardware-integration-test.log`.
+
+The integration test used a potentiometer as a substitute for the soil moisture sensor. It verifies the ADC input, soil-state logic and notification workflow, but does not establish real soil moisture calibration.
+
+Messages include the plant name, ADC value, available temperature and humidity readings, timestamp in UTC+8 and the reason for the alert.
 
 ## Engineering Decisions
 
