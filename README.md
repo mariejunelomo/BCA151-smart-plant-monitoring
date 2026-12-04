@@ -259,3 +259,37 @@ These files hold private keys, so they are not on GitHub. Create each one in the
 ````
 
 Never commit these files. They are listed in `.gitignore` to keep them out of the repository.
+
+## Building the Project
+
+The project uses PlatformIO with the ESP-IDF framework (version 6.1.0) for the ESP32-S3 DevKitC-1 board.
+
+### Using the PlatformIO buttons in VS Code
+
+1. Open the project folder in VS Code.
+2. Click the check mark in the bottom bar to **Build**.
+3. Connect the board with the USB cable.
+4. Click the arrow in the bottom bar to **Upload**.
+5. Click the plug icon in the bottom bar to open the **Serial Monitor**.
+
+### Using the command line
+
+Run these commands in the PlatformIO terminal inside the project folder:
+
+```
+pio run
+pio run -t upload
+pio device monitor
+```
+
+To build, upload and open the monitor in one command:
+
+```
+pio run -t upload -t monitor
+```
+
+### Before you build
+
+- Create the five credential files described in the Getting Started section. The build fails if one of them is missing.
+- Use a 2.4 GHz Wi-Fi network.
+- The build setting `CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_CROSS_SIGNED_VERIFY=y` in `sdkconfig.esp32-s3-devkitc-1` must stay enabled, or the Discord alert fails with a certificate error.
