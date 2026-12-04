@@ -304,7 +304,7 @@ Some checks are built into the code itself:
 
 ## Static Code Analysis
 
-Static analysis was run with the PlatformIO code checker (cppcheck):
+Static analysis was run with the PlatformIO code checker (Cppcheck 2.11):
 
 ```
 pio check
