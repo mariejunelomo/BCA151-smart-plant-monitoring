@@ -143,14 +143,12 @@ GPIO43 and GPIO44 are used by the USB console, so nothing else is connected to t
 
 The system tracks one confirmed soil state, which changes only after 3 consecutive readings point the other way.
 
-````
 ```mermaid
 stateDiagram-v2
     [*] --> NOT_DRY
     NOT_DRY --> DRY: 3 consecutive readings above 3000
     DRY --> NOT_DRY: 3 consecutive readings at or below 3000
 ```
-````
 
 | State | Meaning | What the system does |
 |---|---|---|
