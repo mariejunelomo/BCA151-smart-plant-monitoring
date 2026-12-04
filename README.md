@@ -138,3 +138,27 @@ GPIO43 and GPIO44 are used by the USB console, so nothing else is connected to t
 ### Shared variables
 
 `monitoring_task` also stores the latest soil, temperature and humidity values in variables that `notification_task` reads when it builds a message. These variables are not protected by a mutex, because each one is written by only one task.
+
+## State Machine
+
+The system tracks one confirmed soil state, which changes only after 3 consecutive readings point the other way.
+
+````
+```mermaid
+stateDiagram-v2
+    [*] --> NOT_DRY
+    NOT_DRY --> DRY: 3 consecutive readings above 3000
+    DRY --> NOT_DRY: 3 consecutive readings at or below 3000
+```
+````
+
+| State | Meaning | What the system does |
+|---|---|---|
+| NOT_DRY | Soil is confirmed not dry (starting state) | Keeps reading and sending nothing |
+| DRY | Soil is confirmed dry | Sends the dry alert if Wi-Fi is connected, the reading is valid and no cooldown is active |
+
+Other rules:
+
+- An invalid or stale soil reading resets the count of consecutive readings.
+- When the state goes from DRY back to NOT_DRY, a recovery message is sent only if the dry alert was delivered.
+- The labels WET (below 1500), NORMAL (1500 to 3000) and DRY (above 3000) appear in the serial log for display. Only the dry threshold of 3000 changes the state.
