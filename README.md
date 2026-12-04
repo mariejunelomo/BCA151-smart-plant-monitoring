@@ -201,3 +201,61 @@ BCA151-smart-plant-monitoring/
 | `.gitignore` | Keeps credential files and build output out of the repository |
 
 The credential files (`wifi_credentials.h`, `telegram_credentials.h`, `gmail_credentials.h`, `ntfy_credentials.h` and `discord_credentials.h`) are kept only on the local computer. They are listed in `.gitignore`, so they are not on GitHub.
+
+## Getting Started
+
+### What you need
+
+- ESP32-S3 DevKitC-1 board and a USB cable
+- B10K potentiometer and a DHT11 module, wired as in the Pin Configuration section
+- VS Code with the PlatformIO extension
+- A 2.4 GHz Wi-Fi network (a phone hotspot works)
+- A Telegram bot, a Gmail account with an App Password, an ntfy topic and a Discord webhook
+
+### Get the code
+
+````
+git clone https://github.com/mariejunelomo/BCA151-smart-plant-monitoring.git
+````
+
+Open the folder in VS Code with PlatformIO.
+
+### Create the credential files
+
+These files hold private keys, so they are not on GitHub. Create each one in the `include` folder and replace the placeholder values with your own.
+
+`include/wifi_credentials.h`
+
+````
+#define WIFI_SSID "your-wifi-name"
+#define WIFI_PASSWORD "your-wifi-password"
+````
+
+`include/telegram_credentials.h`
+
+````
+#define TELEGRAM_BOT_TOKEN "your-bot-token"
+#define TELEGRAM_CHAT_ID "your-chat-id"
+````
+
+`include/gmail_credentials.h`
+
+````
+#define GMAIL_SENDER_EMAIL "sender@gmail.com"
+#define GMAIL_APP_PASSWORD "your-app-password"
+#define GMAIL_RECIPIENT_EMAIL "recipient@example.com"
+````
+
+`include/ntfy_credentials.h`
+
+````
+#define NTFY_TOPIC "your-topic-name"
+````
+
+`include/discord_credentials.h`
+
+````
+#define DISCORD_WEBHOOK_URL "https://discord.com/api/webhooks/your-webhook"
+````
+
+Never commit these files. They are listed in `.gitignore` to keep them out of the repository.
