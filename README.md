@@ -357,7 +357,7 @@ Messages for the dry alert include the plant name, the ADC value, the temperatur
 | Recovery message only after a delivered alert | The user is told the soil recovered only if they were told it was dry |
 | Potentiometer used as the soil input | Dry and wet soil can be simulated by turning the knob, so the alert logic can be tested without real soil |
 | DHT11 module (3-pin) with a custom driver | The 3-pin module has its pull-up resistor on the board, so it needs no extra parts |
-| Telegram, Gmail, ntfy and Discord as the notification channels | WhatsApp and X were removed from the original plan |
+| Telegram, Gmail, ntfy and Discord as the notification channels | WhatsApp and X were replaced with ntfy and Discord with the approval of the course instructor|
 | Gmail sent over SMTP with TLS and an App Password | The ESP32 talks to the mail server directly, with a pinned root certificate in `gmail_root_ca.h` |
 | Credentials kept in header files listed in `.gitignore` | Passwords and tokens never reach GitHub |
 | `notification_task` stack raised to 12288 bytes | The Discord message buffer made the original 6144 bytes overflow |
