@@ -26,3 +26,19 @@ The Smart Plant Monitoring System is an embedded project built on an ESP32-S3 us
 - Handle failures with retries, cooldowns and validity checks on sensor readings
 - Debug real problems such as a stack overflow, a certificate error and an unstable Wi-Fi link
 - Document an embedded project and keep it in version control with a commit for each change
+
+## System Architecture
+
+The system has three layers: the sensors, the ESP32-S3 running the FreeRTOS tasks, and the internet services that receive the alerts.
+
+```
+Soil sensor (potentiometer) --> ADC (GPIO4) --+
+                                              +--> sensor_task --> queue --> monitoring_task --> event group --> notification_task --> Telegram
+DHT11 (GPIO13) -------------------------------+                                                                                  --> Gmail
+                                                                                                                                  --> ntfy
+Wi-Fi + NTP time ------------------------------------------------------------------------------------------------------------------> Discord
+```
+
+1. **Sensing:** `sensor_task` reads the soil ADC every second and the DHT11 every 5 seconds.
+2. **Processing:** `monitoring_task` validates each reading and confirms the soil state after 3 consecutive readings.
+3. **Notification:** `notification_task` waits for a confirmed DRY state and a Wi-Fi connection, then sends the alert to all four services.
