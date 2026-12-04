@@ -59,3 +59,15 @@ The application uses three FreeRTOS tasks, one queue and one event group. All th
 | `plant_event_group` | Event group | Shares the soil state and the Wi-Fi state between tasks |
 
 The Wi-Fi events are handled by the ESP-IDF event loop, not by a task of this project. `sensor_task` uses `vTaskDelayUntil` so that readings stay evenly spaced at 1 second.
+
+## Hardware / Simulated Components
+
+| Component | Description |
+|---|---|
+| ESP32-S3 DevKitC-1 | Microcontroller board (ESP32-S3-N16R8) running the firmware, connected to the laptop by USB |
+| B10K potentiometer | Stands in for the soil moisture sensor. Turning it toward one end gives a dry reading and toward the other end a wet reading |
+| DHT11 module (3-pin) | Digital temperature and humidity sensor with a built-in pull-up resistor |
+| Breadboard and jumper wires | Connect the parts to the ESP32-S3 |
+| Phone hotspot (2.4 GHz) | Wi-Fi network that gives the ESP32 internet access |
+
+The potentiometer is used in place of a real soil probe. The code reads it the same way it would read an analog soil moisture sensor.
