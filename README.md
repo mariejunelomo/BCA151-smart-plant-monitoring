@@ -325,3 +325,22 @@ The result was **PASSED**. The 3 low-severity findings are all `unusedFunction` 
 | `dht11_init` | Defined in `dht11.c` but called from `main.c` | cppcheck looked at the files one at a time |
 | `dht11_read` | Defined in `dht11.c` but called from `main.c` | cppcheck looked at the files one at a time |
 | `app_main` | Never called by the project code | ESP-IDF calls it at startup |
+
+## Functional Verification
+
+The system was tested on the real ESP32-S3 board. The potentiometer was turned to the dry end (ADC about 4095) and to the wet end (ADC near 0) to simulate dry and wet soil, and the results were read from the serial monitor.
+
+| Test | Expected result | Result |
+|---|---|---|
+| Soil reading | ADC value changes when the potentiometer is turned | Passed. Values from 0 to 4095 were read |
+| DHT11 reading | Temperature and humidity are printed | Passed. About 24 to 28 C and 41 to 54 % humidity |
+| Wi-Fi connection | The board connects to the hotspot and gets an IP address | Passed. After a disconnect it reconnected by itself |
+| Time sync | The clock is set over NTP | Passed. `Time synchronized with NTP server` was logged |
+| Dry detection | The state changes to DRY after 3 consecutive readings above 3000 | Passed. `Confirmed state change: DRY` was logged |
+| Dry alert | The alert is sent to all four channels | Passed. `Delivery results: Telegram=OK, Gmail=OK, ntfy=OK, Discord=OK` |
+| Recovery | A recovery message is sent after the soil is no longer dry | Passed. `Confirmed state change: NOT DRY` was followed by the recovery message on all four channels |
+| Cooldown | A second alert is held back during the cooldown | Passed. The saved log shows `Alert suppressed: cool-down active (14 s left)` |
+
+The log of the cooldown test is saved in `docs/results/test-c-cooldown-suppression.log`.
+
+Messages for the dry alert include the plant name, the ADC value, the temperature and humidity, a time stamp in UTC+8 and the reason for the alert.
