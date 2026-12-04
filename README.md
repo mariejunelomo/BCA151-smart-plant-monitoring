@@ -293,3 +293,13 @@ pio run -t upload -t monitor
 - Create the five credential files described in the Getting Started section. The build fails if one of them is missing.
 - Use a 2.4 GHz Wi-Fi network.
 - The build setting `CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_CROSS_SIGNED_VERIFY=y` in `sdkconfig.esp32-s3-devkitc-1` must stay enabled, or the Discord alert fails with a certificate error.
+
+## Unit Testing
+
+No separate automated unit test suite (for example with Unity) was written for this project. The logic was checked through functional tests on the real ESP32-S3 board, described in the Functional Verification section.
+
+Some checks are built into the code itself:
+
+- The DHT11 driver verifies the checksum of every reading and rejects values outside a plausible range (humidity above 100 % or temperature above 60 C)
+- `sensor_task` marks a sample as invalid if the ADC or the DHT11 read fails
+- `monitoring_task` rejects soil readings that are invalid or older than 3 seconds
