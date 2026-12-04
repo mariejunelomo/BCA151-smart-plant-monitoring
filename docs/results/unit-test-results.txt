@@ -1,0 +1,44 @@
+﻿=== Plant Logic Unit Tests ===
+Compiler: GCC 16.2.0 (MinGW-W64)
+
+[PASS] ADC 0 is WET
+[PASS] ADC 1499 is WET
+[PASS] ADC 1500 is NORMAL
+[PASS] ADC 3000 is NORMAL
+[PASS] ADC 3001 is DRY
+[PASS] ADC 4095 is DRY
+[PASS] ADC 3000 does not trigger DRY
+[PASS] ADC 3001 triggers DRY
+[PASS] Initial state is not DRY with zero count
+[PASS] First DRY reading does not change state
+[PASS] First DRY reading increments count to one
+[PASS] Second DRY reading does not change state
+[PASS] Second DRY reading increments count to two
+[PASS] Third DRY reading confirms DRY
+[PASS] Confirmed DRY state resets counter
+[PASS] One opposite reading does not confirm recovery
+[PASS] Opposite reading increments recovery count
+[PASS] Noisy DRY reading does not change confirmed state
+[PASS] Reading matching confirmed state resets opposite count
+[PASS] First recovery reading does not change state
+[PASS] Second recovery reading does not change state
+[PASS] Third recovery reading confirms recovery
+[PASS] Recovery returns state to not DRY
+[PASS] New DRY sequence starts at one reading
+[PASS] Explicit reset clears consecutive reading count
+[PASS] After reset, first DRY reading starts a new count
+[PASS] After reset, second DRY reading does not confirm
+[PASS] After reset, third DRY reading confirms DRY
+[PASS] Valid environmental reading is formatted correctly
+[PASS] Invalid environmental reading shows unavailable message
+[PASS] Alert returns correct message length
+[PASS] Alert message exactly matches required format
+[PASS] Recovery returns correct message length
+[PASS] Recovery message exactly matches required format
+[PASS] Alert rejects a buffer that is too small
+[PASS] Recovery rejects a buffer that is too small
+
+=== Test Summary ===
+Tests run: 36
+Passed: 36
+Failed: 0

@@ -41,3 +41,5 @@ certutil-result.txt
 # Local backup files
 *.old
 *.before-x-removal
+
+test/test_plant_logic.exe
