@@ -365,3 +365,16 @@ Messages for the dry alert include the plant name, the ADC value, the temperatur
 | `notification_task` stack raised to 12288 bytes | The Discord message buffer made the original 6144 bytes overflow |
 | Wi-Fi power save turned off with `esp_wifi_set_ps(WIFI_PS_NONE)` | The phone hotspot connection dropped while power save was on |
 | `CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_CROSS_SIGNED_VERIFY=y` | Discord's certificate chain is cross-signed, and verification failed without this setting |
+
+## Limitations
+
+- The soil moisture sensor is replaced by a potentiometer, so the system was not tested with real soil
+- The dry threshold (ADC above 3000) is fixed in the code and has not been calibrated for a real soil sensor
+- The DHT11 is a low-cost sensor with limited accuracy, and it is read only once every 5 seconds
+- Alerts need Wi-Fi and internet access. If the connection is lost, no alert can be sent until it returns
+- The ESP32 supports only 2.4 GHz Wi-Fi, so a 5 GHz network cannot be used
+- Wi-Fi name, password, tokens and keys are compiled into the firmware through header files, so changing them needs a rebuild and an upload
+- Messages are limited by fixed-size buffers in the code (220 characters for the message text)
+- A dry episode that starts within 15 minutes of the last alert gets no new alert, because of the cooldown
+- The shared sensor variables are not protected by a mutex, which is acceptable here because each is written by one task
+- There are no automated unit tests, and the system monitors a single plant
