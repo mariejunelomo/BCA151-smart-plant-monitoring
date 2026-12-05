@@ -168,6 +168,12 @@ BCA151-smart-plant-monitoring/
 ├── .vscode/
 │   └── extensions.json
 ├── docs/
+│   ├── architecture/
+│   │   ├── README.md
+│   │   ├── data-flow-diagram.png
+│   │   ├── freertos-task-architecture.png
+│   │   ├── hardware-wiring-diagram.png
+│   │   └── system-block-diagram.png
 │   ├── results/
 │   │   ├── hardware-integration-test.log
 │   │   ├── test-c-cooldown-suppression.log
@@ -203,6 +209,7 @@ BCA151-smart-plant-monitoring/
 | `test/test_plant_logic.c` | Host-native automated unit tests |
 | `docs/test-plan.md` | Test cases and verification checklist |
 | `docs/results/` | Saved unit-test, cooldown and hardware integration results |
+| `docs/architecture/` | Block, wiring, task and data-flow diagrams with the pin mapping |
 | `docs/technical-report.pdf` | Project technical report |
 | `include/gmail_root_ca.h` | Public root certificate used for Gmail SMTP |
 | `config.example` | Example configuration showing required credential settings |
