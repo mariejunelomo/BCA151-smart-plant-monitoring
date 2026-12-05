@@ -136,7 +136,7 @@ I (14612) plant: Soil ADC: 4095 | Status: DRY | Temp: 27 C | Humidity: 84 %
 I (15632) plant: Soil ADC: 4095 | Status: DRY | Temp: 27 C | Humidity: 84 %
 I (16612) plant: Soil ADC: 4095 | Status: DRY | Temp: 27 C | Humidity: 84 %
 I (17302) plant: SMTP: 220 smtp.gmail.com ESMTP 98e67ed59e1d1-3b5c7d78d88sm9890321a91.13 - gsmtp
-I (17552) plant: SMTP: 250-smtp.gmail.com at your service, [64.226.61.20]
+I (17552) plant: SMTP: 250-smtp.gmail.com at your service, [x.x.x.x]
 I (17552) plant: SMTP: 250-SIZE 35882577
 I (17562) plant: SMTP: 250-8BITMIME
 I (17562) plant: SMTP: 250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
@@ -190,7 +190,7 @@ I (38612) plant: Soil ADC: 1439 | Status: WET | Temp: 27 C | Humidity: 84 %
 I (39612) plant: Soil ADC: 1455 | Status: WET | Temp: 27 C | Humidity: 84 %
 I (40612) plant: SMTP: 220 smtp.gmail.com ESMTP d9443c01a7336-2f1b791a21asm12335345ad.32 - gsmtp
 I (40632) plant: Soil ADC: 1452 | Status: WET | Temp: 27 C | Humidity: 84 %
-I (40872) plant: SMTP: 250-smtp.gmail.com at your service, [64.226.61.20]
+I (40872) plant: SMTP: 250-smtp.gmail.com at your service, [x.x.x.x]
 I (40872) plant: SMTP: 250-SIZE 35882577
 I (40872) plant: SMTP: 250-8BITMIME
 I (40872) plant: SMTP: 250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
