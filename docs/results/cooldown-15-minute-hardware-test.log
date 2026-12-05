@@ -1,0 +1,2755 @@
+13:20:05.929 > ESP-ROM:esp32s3-20210327
+
+13:20:05.938 > Build:Mar 27 2021
+
+13:20:05.940 > rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+
+13:20:05.940 > SPIWP:0xee
+
+13:20:05.940 > mode:DIO, clock div:1
+
+13:20:05.940 > load:0x3fce2820,len:0x14f0
+
+13:20:05.951 > load:0x403c8700,len:0xde4
+
+13:20:05.951 > load:0x403cb700,len:0x2f58
+
+13:20:05.951 > entry 0x403c88fc
+
+13:20:05.954 > I (24) boot: ESP-IDF 6.1.0 2nd stage bootloader
+
+13:20:05.954 > I (25) boot: compile time Dec  4 2026 20:47:24
+
+13:20:05.963 > I (25) boot: Multicore bootloader
+
+13:20:05.966 > I (25) boot: chip revision: v0.2
+
+13:20:05.966 > I (28) boot: efuse block revision: v1.4
+
+13:20:05.975 > I (31) boot.esp32s3: Boot SPI Speed : 80MHz
+
+13:20:05.975 > I (35) boot.esp32s3: SPI Mode       : DIO
+
+13:20:05.980 > I (39) boot.esp32s3: SPI Flash Size : 16MB
+
+13:20:05.986 > I (43) boot: Enabling RNG early entropy source...
+
+13:20:05.987 > I (47) boot: Partition Table:
+
+13:20:05.987 > I (50) boot: ## Label            Usage          Type ST Offset   Length
+
+13:20:05.997 > I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+
+13:20:05.997 > I (63) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+
+13:20:06.013 > I (69) boot:  2 factory          factory app      00 00 00010000 00177000
+
+13:20:06.019 > I (76) boot: End of partition table
+
+13:20:06.019 > I (79) esp_image: segment 0: paddr=00010020 vaddr=3c0b0020 size=33c3ch (212028) map
+
+13:20:06.055 > I (125) esp_image: segment 1: paddr=00043c64 vaddr=3fc97c00 size=0522ch ( 21036) load
+
+13:20:06.055 > I (130) esp_image: segment 2: paddr=00048e98 vaddr=40374000 size=07180h ( 29056) load
+
+13:20:06.070 > I (137) esp_image: segment 3: paddr=00050020 vaddr=42000020 size=ab068h (700520) map
+
+13:20:06.186 > I (265) esp_image: segment 4: paddr=000fb090 vaddr=4037b180 size=0ca0ch ( 51724) load
+
+13:20:06.202 > I (277) esp_image: segment 5: paddr=00107aa4 vaddr=50000000 size=00024h (    36) load
+
+13:20:06.218 > I (286) boot: Loaded app from partition at offset 0x10000
+
+13:20:06.218 > I (286) boot: Disabling RNG early entropy source...
+
+13:20:06.227 > I (296) cpu_start: Multicore app
+
+13:20:06.238 > I (305) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+
+13:20:06.244 > I (305) cpu_start: Pro cpu start user code
+
+13:20:06.244 > I (305) cpu_start: cpu freq: 160000000 Hz
+
+13:20:06.249 > I (307) app_init: Application information:
+
+13:20:06.254 > I (311) app_init: Project name:     smart-plant-monitoring
+
+13:20:06.260 > I (316) app_init: App version:      062232f
+
+13:20:06.260 > I (320) app_init: Compile time:     Dec  5 2026 13:17:50
+
+13:20:06.262 > I (325) app_init: ELF file SHA256:  7a8b095e1...
+
+13:20:06.271 > I (329) app_init: ESP-IDF:          6.1.0
+
+13:20:06.277 > I (333) efuse_init: Min chip rev:     v0.0
+
+13:20:06.277 > I (337) efuse_init: Max chip rev:     v0.99
+
+13:20:06.279 > I (341) efuse_init: Chip rev:         v0.2
+
+13:20:06.288 > I (345) heap_init: Initializing. RAM available for dynamic allocation:
+
+13:20:06.294 > I (351) heap_init: At 3FCA16B0 len 00048060 (288 KiB): RAM
+
+13:20:06.295 > I (356) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+
+13:20:06.305 > I (361) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+
+13:20:06.310 > I (366) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+
+13:20:06.312 > I (373) spi_flash: detected chip: boya
+
+13:20:06.312 > I (375) spi_flash: flash io: dio
+
+13:20:06.321 > I (379) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+
+13:20:06.327 > I (385) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+
+13:20:06.329 > I (392) main_task: Started on CPU0
+
+13:20:06.353 > I (422) main_task: Calling app_main()
+
+13:20:06.387 > I (452) pp: pp rom version: e7ae62f
+
+13:20:06.387 > I (452) net80211: net80211 rom version: e7ae62f
+
+13:20:06.392 > I (462) wifi:wifi driver task: 3fceedb4, prio:23, stack:6656, core=0
+
+13:20:06.407 > I (472) wifi:wifi firmware version: e12a754
+
+13:20:06.407 > I (472) wifi:wifi certification version: v7.0
+
+13:20:06.412 > I (472) wifi:config NVS flash: enabled
+
+13:20:06.418 > I (472) wifi:config nano formatting: disabled
+
+13:20:06.418 > I (482) wifi:Init data frame dynamic rx buffer num: 32
+
+13:20:06.424 > I (482) wifi:Init static rx mgmt buffer num: 5
+
+13:20:06.429 > I (492) wifi:Init management short buffer num: 32
+
+13:20:06.435 > I (492) wifi:Init dynamic tx buffer num: 32
+
+13:20:06.435 > I (492) wifi:Init static tx FG buffer num: 2
+
+13:20:06.440 > I (502) wifi:Init static rx buffer size: 1600
+
+13:20:06.445 > I (502) wifi:Init static rx buffer num: 10
+
+13:20:06.451 > I (512) wifi:Init dynamic rx buffer num: 32
+
+13:20:06.451 > I (512) wifi_init: rx ba win: 6
+
+13:20:06.457 > I (512) wifi_init: accept mbox: 6
+
+13:20:06.457 > I (522) wifi_init: tcpip mbox: 32
+
+13:20:06.462 > I (522) wifi_init: udp mbox: 6
+
+13:20:06.462 > I (522) wifi_init: tcp mbox: 6
+
+13:20:06.468 > I (522) wifi_init: tcp tx win: 5760
+
+13:20:06.468 > I (532) wifi_init: tcp rx win: 5760
+
+13:20:06.473 > I (532) wifi_init: tcp mss: 1440
+
+13:20:06.478 > I (532) wifi_init: WiFi IRAM OP enabled
+
+13:20:06.478 > I (542) wifi_init: WiFi RX IRAM OP enabled
+
+13:20:06.479 > I (542) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
+
+13:20:06.521 > I (592) wifi:mode : sta (e0:72:a1:db:af:c0)
+
+13:20:06.521 > I (592) wifi:enable tsf
+
+13:20:06.526 > I (592) wifi:Set ps type: 0, coexist: 0
+
+13:20:06.526 >
+
+13:20:06.526 > I (592) plant: Wi-Fi started. Connecting...
+
+13:20:06.531 > I (592) plant: Wi-Fi initialization completed.
+
+13:20:06.531 > I (592) plant: Sensor task started
+
+13:20:06.531 > I (602) wifi:new:<6,0>, old:<1,0>, ap:<255,255>, sta:<6,0>, prof:1, snd_ch_cfg:0x0
+
+13:20:06.548 > I (602) wifi:state: init -> auth (0xb0)
+
+13:20:06.548 > I (612) plant: Monitoring task started
+
+13:20:06.551 > I (612) plant: Notification task started
+
+13:20:06.557 > I (612) wifi:state: auth -> assoc (0x0)
+
+13:20:06.557 > I (622) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:20:06.565 > I (622) plant: Smart Plant Monitoring System started
+
+13:20:06.571 > I (632) wifi:state: assoc -> run (0x10)
+
+13:20:06.576 > I (632) main_task: Returned from app_main()
+
+13:20:06.603 > I (672) wifi:connected with majuu, aid = 1, channel 6, BW20, bssid = 6a:72:f2:1f:d7:7f
+
+13:20:06.607 > I (672) wifi:security: WPA2-PSK, phy: bgn, rssi: -18, cipher(pairwise:0x3, group:0x3), pmf:0
+
+13:20:06.615 > I (682) wifi:pm start, type: 0
+
+13:20:06.621 >
+
+13:20:06.621 > I (682) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
+
+13:20:06.626 > I (682) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
+
+13:20:06.657 > I (732) wifi:AP's beacon interval = 102400 us, DTIM period = 1
+
+13:20:07.520 > I (1592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:20:07.654 > I (1732) esp_netif_handlers: sta ip: 172.20.10.3, mask: 255.255.255.240, gw: 172.20.10.1
+
+13:20:07.654 > I (1732) plant: Connected! IP address: 172.20.10.3
+
+13:20:07.673 > I (1732) plant: SNTP started
+
+13:20:08.520 > I (2592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:20:09.518 > I (3592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:20:10.521 > I (4592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:20:11.538 > I (5612) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:20:11.718 > I (5782) wifi:<ba-add>idx:0 (ifx:0, 6a:72:f2:1f:d7:7f), tid:0, ssn:4, winSize:64
+
+13:20:11.774 > I (5842) plant: Time synchronized with NTP server
+
+13:20:12.518 > I (6592) plant: Soil ADC: 4 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:20:13.512 > I (7592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:20:14.506 > I (8592) plant: Soil ADC: 589 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:20:15.521 > I (9592) plant: Soil ADC: 1309 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:20:16.541 > I (10612) plant: Soil ADC: 1861 | Status: NORMAL | Temp: 30 C | Humidity: 74 %
+
+13:20:17.511 > I (11592) plant: Soil ADC: 2279 | Status: NORMAL | Temp: 30 C | Humidity: 74 %
+
+13:20:18.520 > I (12592) plant: Soil ADC: 2809 | Status: NORMAL | Temp: 30 C | Humidity: 74 %
+
+13:20:19.521 > I (13592) plant: Soil ADC: 3992 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:20.517 > I (14592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:21.544 > I (15612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:21.550 > I (15612) plant: Confirmed state change: DRY
+
+13:20:21.550 > W (15622) plant: ALERT: Soil is confirmed DRY!
+
+13:20:21.555 > I (15622) plant: Notification delivery attempt 1 of 3
+
+13:20:21.560 > I (15622) plant: Sending Telegram notification...
+
+13:20:22.512 > I (16592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:23.510 > I (17592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:24.510 > I (18592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:25.071 > I (19142) plant: Telegram notification sent successfully
+
+13:20:25.071 > I (19142) plant: Connecting to Gmail SMTP...
+
+13:20:25.521 > I (19592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:26.535 > I (20612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:27.510 > I (21592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:27.911 > I (21992) plant: SMTP: 220 smtp.gmail.com ESMTP 98e67ed59e1d1-3b5ddc55a47sm7164371a91.13 - gsmtp
+
+13:20:28.178 > I (22252) plant: SMTP: 250-smtp.gmail.com at your service, [64.226.61.20]
+
+13:20:28.178 > I (22252) plant: SMTP: 250-SIZE 35882577
+
+13:20:28.178 > I (22252) plant: SMTP: 250-8BITMIME
+
+13:20:28.195 > I (22252) plant: SMTP: 250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+
+13:20:28.200 > I (22262) plant: SMTP: 250-ENHANCEDSTATUSCODES
+
+13:20:28.206 > I (22262) plant: SMTP: 250-PIPELINING
+
+13:20:28.211 > I (22272) plant: SMTP: 250-CHUNKING
+
+13:20:28.211 > I (22272) plant: SMTP: 250-SMTPUTF8
+
+13:20:28.214 > I (22272) plant: SMTP: 250 LIMITS MAILMAX=1000 RCPTMAX=100
+
+
+
+13:20:29.516 > I (23592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:29.557 > I (23632) plant: SMTP: 250 2.1.0 OK 98e67ed59e1d1-3b5ddc55a47sm7164371a91.13 - gsmtp
+
+13:20:29.803 > I (23872) plant: SMTP: 250 2.1.5 OK 98e67ed59e1d1-3b5ddc55a47sm7164371a91.13 - gsmtp
+
+13:20:30.146 > I (24212) plant: SMTP: 354 Go ahead 98e67ed59e1d1-3b5ddc55a47sm7164371a91.13 - gsmtp
+
+13:20:30.511 > I (24592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:30.893 > I (24962) plant: SMTP: 250 2.0.0 OK  1796448029 98e67ed59e1d1-3b5ddc55a47sm7164371a91.13 - gsmtp
+
+13:20:30.893 > I (24962) plant: Gmail notification sent successfully
+
+13:20:31.149 > I (25212) plant: SMTP: 221 2.0.0 closing connection 98e67ed59e1d1-3b5ddc55a47sm7164371a91.13 - gsmtp
+
+13:20:31.154 > I (25222) plant: Sending ntfy notification...
+
+13:20:31.545 > I (25612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:32.518 > I (26592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:33.521 > I (27592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:34.513 > I (28592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:35.519 > I (29592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:36.544 > I (30612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:36.635 > I (30702) plant: ntfy notification sent successfully
+
+13:20:36.635 > I (30712) plant: Sending Discord notification...
+
+13:20:37.521 > I (31592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:38.512 > I (32592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:39.512 > I (33592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:39.838 > I (33902) plant: Discord notification sent successfully
+
+13:20:39.838 > I (33912) plant: Delivery results: Telegram=OK, Gmail=OK, ntfy=OK, Discord=OK
+
+13:20:40.517 > I (34592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:41.534 > I (35612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:42.520 > I (36592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:43.518 > I (37592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:44.520 > I (38592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:45.520 > I (39592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:46.544 > I (40612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:47.521 > I (41592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:48.520 > I (42592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:49.521 > I (43592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:50.509 > I (44592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:51.544 > I (45612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:52.520 > I (46592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:53.518 > I (47592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:54.520 > I (48592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:55.518 > I (49592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:56.535 > I (50612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:57.521 > I (51592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:58.521 > I (52592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:20:59.519 > I (53592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:00.520 > I (54592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:01.543 > I (55612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:02.518 > I (56592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:03.506 > I (57592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:04.521 > I (58592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:05.519 > I (59592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:06.533 > I (60612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:07.520 > I (61592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:08.521 > I (62592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:09.519 > I (63592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:10.520 > I (64592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:11.544 > I (65612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:12.520 > I (66592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:13.518 > I (67592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:14.517 > I (68592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:15.518 > I (69592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:16.534 > I (70612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:17.519 > I (71592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:18.517 > I (72592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:19.520 > I (73592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:20.516 > I (74592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:21.533 > I (75612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:22.516 > I (76592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:23.519 > I (77592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:24.519 > I (78592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:25.506 > I (79592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:26.545 > I (80612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:27.510 > I (81592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:28.511 > I (82592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:29.516 > I (83592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:30.519 > I (84592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:31.537 > I (85612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:32.516 > I (86592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:33.518 > I (87592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:34.520 > I (88592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:35.520 > I (89592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:36.541 > I (90612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:37.520 > I (91592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:38.518 > I (92592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:39.520 > I (93592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:40.517 > I (94592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:41.536 > I (95612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:42.520 > I (96592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:43.520 > I (97592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:44.518 > I (98592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:45.520 > I (99592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:46.543 > I (100612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:47.520 > I (101592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:48.520 > I (102592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:49.520 > I (103592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:50.520 > I (104592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:51.532 > I (105612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:52.520 > I (106592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:53.520 > I (107592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:54.517 > I (108592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:55.517 > I (109592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:56.540 > I (110612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:57.518 > I (111592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:58.517 > I (112592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:21:59.515 > I (113592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:00.520 > I (114592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:01.532 > I (115612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:02.515 > I (116592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:03.519 > I (117592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:04.517 > I (118592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:05.515 > I (119592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:06.534 > I (120612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:07.520 > I (121592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:08.515 > I (122592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:09.519 > I (123592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:10.514 > I (124592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:11.533 > I (125612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:12.515 > I (126592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:13.520 > I (127592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:14.519 > I (128592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:15.514 > I (129592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:16.541 > I (130612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:17.515 > I (131592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:18.520 > I (132592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:19.512 > I (133592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:20.512 > I (134592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:21.544 > I (135612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:22.520 > I (136592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:23.512 > I (137592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:24.519 > I (138592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:25.519 > I (139592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:26.542 > I (140612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:27.520 > I (141592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:28.516 > I (142592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:29.518 > I (143592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:30.519 > I (144592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:31.544 > I (145612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:32.516 > I (146592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:33.519 > I (147592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:34.520 > I (148592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:35.520 > I (149592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:36.542 > I (150612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:37.512 > I (151592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:38.512 > I (152592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:39.512 > I (153592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:40.520 > I (154592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:41.542 > I (155612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:42.519 > I (156592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:43.520 > I (157592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:44.514 > I (158592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:22:45.512 > I (159592) plant: Soil ADC: 2903 | Status: NORMAL | Temp: 30 C | Humidity: 74 %
+
+13:22:46.532 > W (160612) dht11: No valid response from sensor
+
+13:22:46.540 > W (160612) plant: DHT11 read failed: ESP_ERR_TIMEOUT
+
+13:22:46.542 > I (160612) plant: Soil ADC: 1853 | Status: NORMAL | DHT11: unavailable or stale
+
+13:22:47.518 > I (161592) plant: Soil ADC: 1443 | Status: WET | DHT11: unavailable or stale
+
+13:22:47.522 > I (161592) plant: Confirmed state change: NOT DRY
+
+13:22:47.839 > I (161912) plant: Soil condition is no longer DRY.
+
+13:22:47.839 > I (161912) plant: Notification delivery attempt 1 of 3
+
+13:22:47.842 > I (161912) plant: Sending Telegram notification...
+
+13:22:48.518 > I (162592) plant: Soil ADC: 423 | Status: WET | DHT11: unavailable or stale
+
+13:22:49.518 > I (163592) plant: Soil ADC: 0 | Status: WET | DHT11: unavailable or stale
+
+13:22:50.518 > I (164592) plant: Soil ADC: 4 | Status: WET | DHT11: unavailable or stale
+
+13:22:50.773 > I (164842) plant: Telegram notification sent successfully
+
+13:22:50.773 > I (164842) plant: Connecting to Gmail SMTP...
+
+13:22:51.542 > I (165612) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:22:52.520 > I (166592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:22:53.520 > I (167592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:22:54.517 > I (168592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:22:54.927 > I (169002) plant: SMTP: 220 smtp.gmail.com ESMTP 98e67ed59e1d1-3b5ddb881b3sm7150650a91.2 - gsmtp
+
+13:22:55.192 > I (169262) plant: SMTP: 250-smtp.gmail.com at your service, [64.226.61.20]
+
+13:22:55.192 > I (169262) plant: SMTP: 250-SIZE 35882577
+
+13:22:55.192 > I (169262) plant: SMTP: 250-8BITMIME
+
+13:22:55.204 > I (169262) plant: SMTP: 250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+
+13:22:55.212 > I (169272) plant: SMTP: 250-ENHANCEDSTATUSCODES
+
+13:22:55.217 > I (169282) plant: SMTP: 250-PIPELINING
+
+13:22:55.222 > I (169282) plant: SMTP: 250-CHUNKING
+
+13:22:55.222 > I (169282) plant: SMTP: 250-SMTPUTF8
+
+13:22:55.228 > I (169292) plant: SMTP: 250 LIMITS MAILMAX=1000 RCPTMAX=100
+
+
+
+13:22:56.542 > I (170612) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:22:56.580 > I (170652) plant: SMTP: 250 2.1.0 OK 98e67ed59e1d1-3b5ddb881b3sm7150650a91.2 - gsmtp
+
+13:22:56.811 > I (170882) plant: SMTP: 250 2.1.5 OK 98e67ed59e1d1-3b5ddb881b3sm7150650a91.2 - gsmtp
+
+13:22:57.062 > I (171132) plant: SMTP: 354 Go ahead 98e67ed59e1d1-3b5ddb881b3sm7150650a91.2 - gsmtp
+
+13:22:57.514 > I (171592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:22:57.731 > I (171802) plant: SMTP: 250 2.0.0 OK  1796448176 98e67ed59e1d1-3b5ddb881b3sm7150650a91.2 - gsmtp
+
+13:22:57.739 > I (171802) plant: Gmail notification sent successfully
+
+13:22:58.010 > I (172082) plant: SMTP: 221 2.0.0 closing connection 98e67ed59e1d1-3b5ddb881b3sm7150650a91.2 - gsmtp
+
+13:22:58.015 > I (172082) plant: Sending ntfy notification...
+
+13:22:58.514 > I (172592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:22:59.512 > I (173592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:23:00.519 > I (174592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:23:01.542 > I (175612) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:23:02.520 > I (176592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:23:03.362 > I (177442) plant: ntfy notification sent successfully
+
+13:23:03.362 > I (177442) plant: Sending Discord notification...
+
+13:23:03.512 > I (177592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:23:04.512 > I (178592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:23:05.514 > I (179592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:23:06.542 > I (180612) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:23:06.571 > I (180642) plant: Discord notification sent successfully
+
+13:23:06.572 > I (180642) plant: Delivery results: Telegram=OK, Gmail=OK, ntfy=OK, Discord=OK
+
+13:23:07.519 > I (181592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:23:08.512 > I (182592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:23:09.516 > I (183592) plant: Soil ADC: 4 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:23:10.518 > I (184592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:23:11.542 > I (185612) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:12.519 > I (186592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:13.512 > I (187592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:14.519 > I (188592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:15.519 > I (189592) plant: Soil ADC: 2 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:16.543 > I (190612) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:17.519 > I (191592) plant: Soil ADC: 6 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:18.520 > I (192592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:19.518 > I (193592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:20.520 > I (194592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:21.542 > I (195612) plant: Soil ADC: 2 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:22.519 > I (196592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:23.516 > I (197592) plant: Soil ADC: 8 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:24.513 > I (198592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:25.518 > I (199592) plant: Soil ADC: 8 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:26.543 > I (200612) plant: Soil ADC: 6 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:27.519 > I (201592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:28.520 > I (202592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:29.520 > I (203592) plant: Soil ADC: 2 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:30.512 > I (204592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:31.542 > I (205612) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:32.513 > I (206592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:33.520 > I (207592) plant: Soil ADC: 2 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:34.519 > I (208592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:35.520 > I (209592) plant: Soil ADC: 6 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:36.542 > I (210612) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:37.516 > I (211592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:38.520 > I (212592) plant: Soil ADC: 2 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:39.513 > I (213592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:40.520 > I (214592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:41.542 > I (215612) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:42.520 > I (216592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:43.514 > I (217592) plant: Soil ADC: 6 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:44.515 > I (218592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:45.512 > I (219592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:46.543 > I (220612) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:47.514 > I (221592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:48.519 > I (222592) plant: Soil ADC: 4 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:49.513 > I (223592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:50.520 > I (224592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:51.544 > I (225612) plant: Soil ADC: 6 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:52.516 > I (226592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:53.520 > I (227592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:54.515 > I (228592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:55.512 > I (229592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:56.543 > I (230612) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:57.519 > I (231592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:58.520 > I (232592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:23:59.517 > I (233592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:00.512 > I (234592) plant: Soil ADC: 2 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:01.542 > I (235612) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:02.519 > I (236592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:03.520 > I (237592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:04.511 > I (238592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:05.520 > I (239592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:06.543 > I (240612) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:07.515 > I (241592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:08.514 > I (242592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:09.515 > I (243592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:10.517 > I (244592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:11.542 > I (245612) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:12.520 > I (246592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:13.520 > I (247592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:14.514 > I (248592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:15.515 > I (249592) plant: Soil ADC: 2 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:16.543 > I (250612) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:17.520 > I (251592) plant: Soil ADC: 4 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:18.517 > I (252592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:19.520 > I (253592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:20.512 > I (254592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:21.543 > I (255612) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:22.519 > I (256592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:23.518 > I (257592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:24.514 > I (258592) plant: Soil ADC: 2 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:25.520 > I (259592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:26.542 > I (260612) plant: Soil ADC: 2 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:27.520 > I (261592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:28.515 > I (262592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:29.520 > I (263592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:30.519 > I (264592) plant: Soil ADC: 7 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:31.543 > I (265612) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:32.512 > I (266592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:33.512 > I (267592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:34.515 > I (268592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:35.518 > I (269592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:36.542 > I (270612) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:37.512 > I (271592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:38.520 > I (272592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:39.513 > I (273592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:40.512 > I (274592) plant: Soil ADC: 4 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:41.542 > I (275612) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:42.512 > I (276592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:43.516 > I (277592) plant: Soil ADC: 2 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:44.515 > I (278592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:45.520 > I (279592) plant: Soil ADC: 1134 | Status: WET | Temp: 30 C | Humidity: 74 %
+
+13:24:46.542 > I (280612) plant: Soil ADC: 2092 | Status: NORMAL | Temp: 30 C | Humidity: 75 %
+
+13:24:47.520 > I (281592) plant: Soil ADC: 2839 | Status: NORMAL | Temp: 30 C | Humidity: 75 %
+
+13:24:48.512 > I (282592) plant: Soil ADC: 4076 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:24:49.513 > I (283592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:24:50.518 > I (284592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:24:50.522 > I (284592) plant: Confirmed state change: DRY
+
+13:24:50.562 > W (284642) plant: ALERT: Soil is confirmed DRY!
+
+13:24:50.562 > W (284642) plant: Alert suppressed: cooldown active (649 seconds remaining).
+
+13:24:51.542 > I (285612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:24:52.518 > I (286592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:24:53.516 > I (287592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:24:54.519 > I (288592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:24:55.512 > I (289592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:24:56.543 > I (290612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:24:57.520 > I (291592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:24:58.512 > I (292592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:24:59.512 > I (293592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:00.514 > I (294592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:01.542 > I (295612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:02.517 > I (296592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:03.520 > I (297592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:04.512 > I (298592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:05.520 > I (299592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:06.543 > I (300612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:07.512 > I (301592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:08.516 > I (302592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:09.514 > I (303592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:10.515 > I (304592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:11.542 > I (305612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:12.519 > I (306592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:13.512 > I (307592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:14.519 > I (308592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:15.512 > I (309592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:16.543 > I (310612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:17.520 > I (311592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:18.512 > I (312592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:19.516 > I (313592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:20.512 > I (314592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:21.542 > I (315612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:22.517 > I (316592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:23.512 > I (317592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:24.514 > I (318592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:25.517 > I (319592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:26.542 > I (320612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:27.514 > I (321592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:28.519 > I (322592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:29.518 > I (323592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:30.512 > I (324592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:31.542 > I (325612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:32.519 > I (326592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:33.519 > I (327592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:34.512 > I (328592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:35.516 > I (329592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:36.542 > I (330612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:37.519 > I (331592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:38.512 > I (332592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:39.517 > I (333592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:40.512 > I (334592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:41.543 > I (335612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:42.513 > I (336592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:43.512 > I (337592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:44.519 > I (338592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:45.517 > I (339592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:46.542 > I (340612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:47.518 > I (341592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:48.519 > I (342592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:49.512 > I (343592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:50.512 > I (344592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:51.542 > I (345612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:52.517 > I (346592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:53.512 > I (347592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:54.512 > I (348592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:55.512 > I (349592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:56.542 > I (350612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:57.518 > I (351592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:58.520 > I (352592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:25:59.519 > I (353592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:00.512 > I (354592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:01.542 > I (355612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:02.513 > I (356592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:03.518 > I (357592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:04.512 > I (358592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:05.519 > I (359592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:06.542 > I (360612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:07.516 > I (361592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:08.518 > I (362592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:09.517 > I (363592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:10.512 > I (364592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:11.542 > I (365612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:12.519 > I (366592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:13.519 > I (367592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:14.519 > I (368592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:15.512 > I (369592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:16.543 > I (370612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:17.519 > I (371592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:18.519 > I (372592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:19.519 > I (373592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:20.519 > I (374592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:21.542 > I (375612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:22.519 > I (376592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:23.519 > I (377592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:24.512 > I (378592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:25.519 > I (379592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:26.542 > I (380612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:27.512 > I (381592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:28.518 > I (382592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:29.518 > I (383592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:30.512 > I (384592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:31.543 > I (385612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:32.519 > I (386592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:33.518 > I (387592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:34.520 > I (388592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:35.519 > I (389592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:36.543 > I (390612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:37.519 > I (391592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:38.513 > I (392592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:39.520 > I (393592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:40.519 > I (394592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:41.542 > I (395612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:42.519 > I (396592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:43.519 > I (397592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:44.519 > I (398592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:45.519 > I (399592) plant: Soil ADC: 3693 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:26:46.542 > I (400612) plant: Soil ADC: 2217 | Status: NORMAL | Temp: 30 C | Humidity: 75 %
+
+13:26:47.519 > I (401592) plant: Soil ADC: 1612 | Status: NORMAL | Temp: 30 C | Humidity: 75 %
+
+13:26:48.518 > I (402592) plant: Soil ADC: 629 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:26:48.525 > I (402592) plant: Confirmed state change: NOT DRY
+
+13:26:48.568 > I (402642) plant: Soil condition is no longer DRY.
+
+13:26:49.519 > I (403592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:26:50.518 > I (404592) plant: Soil ADC: 2 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:26:51.542 > I (405612) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:26:52.518 > I (406592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:26:53.519 > I (407592) plant: Soil ADC: 2 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:26:54.519 > I (408592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:26:55.517 > I (409592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:26:56.542 > I (410612) plant: Soil ADC: 2 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:26:57.518 > I (411592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:26:58.518 > I (412592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:26:59.512 > I (413592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:00.512 > I (414592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:01.542 > I (415612) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:02.519 > I (416592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:03.518 > I (417592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:04.519 > I (418592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:05.518 > I (419592) plant: Soil ADC: 4 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:06.542 > I (420612) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:07.519 > I (421592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:08.519 > I (422592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:09.518 > I (423592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:10.519 > I (424592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:11.542 > I (425612) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:12.518 > I (426592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:13.519 > I (427592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:14.517 > I (428592) plant: Soil ADC: 4 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:15.518 > I (429592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:16.542 > I (430612) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:17.518 > I (431592) plant: Soil ADC: 4 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:18.518 > I (432592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:19.518 > I (433592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:20.519 > I (434592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:21.542 > I (435612) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:22.519 > I (436592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:23.519 > I (437592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:24.519 > I (438592) plant: Soil ADC: 2 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:25.518 > I (439592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:26.542 > I (440612) plant: Soil ADC: 2 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:27.519 > I (441592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:28.518 > I (442592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:29.518 > I (443592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:30.519 > I (444592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:31.542 > I (445612) plant: Soil ADC: 6 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:32.519 > I (446592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:33.518 > I (447592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:34.518 > I (448592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:35.519 > I (449592) plant: Soil ADC: 2 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:36.542 > I (450612) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:37.517 > I (451592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:38.518 > I (452592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:39.518 > I (453592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:40.518 > I (454592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:41.542 > I (455612) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:42.518 > I (456592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:43.518 > I (457592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:44.519 > I (458592) plant: Soil ADC: 4 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:45.517 > I (459592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:46.542 > I (460612) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:47.519 > I (461592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:48.513 > I (462592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:49.519 > I (463592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:50.518 > I (464592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:51.542 > I (465612) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:52.518 > I (466592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:53.512 > I (467592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:54.517 > I (468592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:55.518 > I (469592) plant: Soil ADC: 7 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:56.542 > I (470612) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:57.518 > I (471592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:58.519 > I (472592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:27:59.516 > I (473592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:00.519 > I (474592) plant: Soil ADC: 6 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:01.542 > I (475612) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:02.518 > I (476592) plant: Soil ADC: 2 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:03.515 > I (477592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:04.518 > I (478592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:05.519 > I (479592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:06.543 > I (480612) plant: Soil ADC: 4 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:07.516 > I (481592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:08.518 > I (482592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:09.519 > I (483592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:10.518 > I (484592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:11.542 > I (485612) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:12.518 > I (486592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:13.518 > I (487592) plant: Soil ADC: 2 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:14.519 > I (488592) plant: Soil ADC: 4 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:15.518 > I (489592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:16.542 > I (490612) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:17.515 > I (491592) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:18.518 > I (492592) plant: Soil ADC: 6 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:19.518 > I (493592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:20.519 > I (494592) plant: Soil ADC: 2 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:21.542 > I (495612) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:22.517 > I (496592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:23.518 > I (497592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:24.517 > I (498592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:25.518 > I (499592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:26.542 > I (500612) plant: Soil ADC: 8 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:27.517 > I (501592) plant: Soil ADC: 7 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:28.515 > I (502592) plant: Soil ADC: 7 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:29.518 > I (503592) plant: Soil ADC: 4 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:30.519 > I (504592) plant: Soil ADC: 9 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:31.542 > I (505612) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:32.518 > I (506592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:33.518 > I (507592) plant: Soil ADC: 4 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:34.518 > I (508592) plant: Soil ADC: 2 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:35.518 > I (509592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:36.542 > I (510612) plant: Soil ADC: 3 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:37.518 > I (511592) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:38.514 > I (512592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:39.515 > I (513592) plant: Soil ADC: 4 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:40.514 > I (514592) plant: Soil ADC: 6 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:41.543 > I (515612) plant: Soil ADC: 5 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:42.514 > I (516592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:43.518 > I (517592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:44.518 > I (518592) plant: Soil ADC: 1 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:45.518 > I (519592) plant: Soil ADC: 2 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:46.543 > I (520612) plant: Soil ADC: 2 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:47.515 > I (521592) plant: Soil ADC: 0 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:48.518 > I (522592) plant: Soil ADC: 937 | Status: WET | Temp: 30 C | Humidity: 75 %
+
+13:28:49.515 > I (523592) plant: Soil ADC: 1959 | Status: NORMAL | Temp: 30 C | Humidity: 75 %
+
+13:28:50.517 > I (524592) plant: Soil ADC: 3083 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:28:51.542 > I (525612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:28:52.512 > I (526592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:28:52.523 > I (526592) plant: Confirmed state change: DRY
+
+13:28:52.567 > W (526642) plant: ALERT: Soil is confirmed DRY!
+
+13:28:52.567 > W (526642) plant: Alert suppressed: cooldown active (407 seconds remaining).
+
+13:28:53.514 > I (527592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:28:54.516 > I (528592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:28:55.512 > I (529592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:28:56.542 > I (530612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:28:57.516 > I (531592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:28:58.512 > I (532592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:28:59.519 > I (533592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:00.517 > I (534592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:01.542 > I (535612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:02.513 > I (536592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:03.512 > I (537592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:04.512 > I (538592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:05.512 > I (539592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:06.542 > I (540612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:07.514 > I (541592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:08.518 > I (542592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:09.512 > I (543592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:10.518 > I (544592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:11.542 > I (545612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:12.514 > I (546592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:13.518 > I (547592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:14.518 > I (548592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:15.518 > I (549592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:16.542 > I (550612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:17.518 > I (551592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:18.514 > I (552592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:19.513 > I (553592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:20.517 > I (554592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:21.542 > I (555612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:22.517 > I (556592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:23.518 > I (557592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:24.518 > I (558592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:25.518 > I (559592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:26.542 > I (560612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:27.512 > I (561592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:28.514 > I (562592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:29.517 > I (563592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:30.518 > I (564592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:31.542 > I (565612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:32.514 > I (566592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:33.518 > I (567592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:34.518 > I (568592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:35.514 > I (569592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:36.542 > I (570612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:37.515 > I (571592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:38.518 > I (572592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:39.516 > I (573592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:40.512 > I (574592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:41.542 > I (575612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:42.518 > I (576592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:43.518 > I (577592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:44.518 > I (578592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:45.518 > I (579592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 75 %
+
+13:29:46.542 > I (580612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:29:47.518 > I (581592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:29:48.518 > I (582592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:29:49.518 > I (583592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:29:50.518 > I (584592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:29:51.542 > I (585612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:29:52.518 > I (586592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:29:53.517 > I (587592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:29:54.518 > I (588592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:29:55.512 > I (589592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:29:56.541 > I (590612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:29:57.518 > I (591592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:29:58.518 > I (592592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:29:59.518 > I (593592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:00.519 > I (594592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:01.542 > I (595612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:02.518 > I (596592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:03.518 > I (597592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:04.519 > I (598592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:05.518 > I (599592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:06.542 > I (600612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:07.518 > I (601592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:08.518 > I (602592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:09.518 > I (603592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:10.517 > I (604592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:11.542 > I (605612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:12.517 > I (606592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:13.518 > I (607592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:14.518 > I (608592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:15.518 > I (609592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:16.541 > I (610612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:17.519 > I (611592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:18.518 > I (612592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:19.518 > I (613592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:20.519 > I (614592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:21.543 > I (615612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:22.518 > I (616592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:23.519 > I (617592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:24.518 > I (618592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:25.519 > I (619592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:26.542 > I (620612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:27.517 > I (621592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:28.518 > I (622592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:29.518 > I (623592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:30.518 > I (624592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:31.542 > I (625612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:32.518 > I (626592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:33.512 > I (627592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:34.518 > I (628592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:35.518 > I (629592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:36.542 > I (630612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:37.518 > I (631592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:38.518 > I (632592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:39.518 > I (633592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:40.518 > I (634592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:41.541 > I (635612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:42.518 > I (636592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:43.518 > I (637592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:44.518 > I (638592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:45.518 > I (639592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:46.542 > I (640612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:47.518 > I (641592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:48.518 > I (642592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:49.518 > I (643592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:50.518 > I (644592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:51.542 > I (645612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:52.518 > I (646592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:53.518 > I (647592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:54.518 > I (648592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:55.518 > I (649592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:56.541 > I (650612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:57.517 > I (651592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:58.518 > I (652592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:30:59.518 > I (653592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:00.518 > I (654592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:01.542 > I (655612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:02.518 > I (656592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:03.518 > I (657592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:04.518 > I (658592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:05.518 > I (659592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:06.542 > I (660612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:07.518 > I (661592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:08.518 > I (662592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:09.514 > I (663592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:10.518 > I (664592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:11.542 > I (665612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:12.512 > I (666592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:13.512 > I (667592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:14.512 > I (668592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:15.512 > I (669592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:16.542 > I (670612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:17.512 > I (671592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:18.512 > I (672592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:19.514 > I (673592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:20.514 > I (674592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:21.540 > I (675612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:22.512 > I (676592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:23.512 > I (677592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:24.518 > I (678592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:25.517 > I (679592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:26.532 > I (680612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:27.512 > I (681592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:28.512 > I (682592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:29.517 > I (683592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:30.512 > I (684592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:31.541 > I (685612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:32.512 > I (686592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:33.512 > I (687592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:34.512 > I (688592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:35.518 > I (689592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:36.540 > I (690612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:37.517 > I (691592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:38.517 > I (692592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:39.512 > I (693592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:40.517 > I (694592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:41.541 > I (695612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:42.514 > I (696592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:43.517 > I (697592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:44.512 > I (698592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:45.512 > I (699592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:46.538 > I (700612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:47.517 > I (701592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:48.512 > I (702592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:49.512 > I (703592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:50.517 > I (704592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:51.541 > I (705612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:52.512 > I (706592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:53.518 > I (707592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:54.512 > I (708592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:55.512 > I (709592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:56.540 > I (710612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:57.517 > I (711592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:58.512 > I (712592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:31:59.512 > I (713592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:00.517 > I (714592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:01.540 > I (715612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:02.516 > I (716592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:03.518 > I (717592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:04.518 > I (718592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:05.517 > I (719592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:06.538 > I (720612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:07.517 > I (721592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:08.512 > I (722592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:09.516 > I (723592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:10.517 > I (724592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:11.540 > I (725612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:12.512 > I (726592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:13.518 > I (727592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:14.517 > I (728592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:15.512 > I (729592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:16.541 > I (730612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:17.517 > I (731592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:18.517 > I (732592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:19.512 > I (733592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:20.516 > I (734592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:21.540 > I (735612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:22.515 > I (736592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:23.517 > I (737592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:24.518 > I (738592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:25.517 > I (739592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:26.532 > I (740612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:27.512 > I (741592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:28.517 > I (742592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:29.512 > I (743592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:30.518 > I (744592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:31.541 > I (745612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:32.512 > I (746592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:33.516 > I (747592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:34.517 > I (748592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:35.514 > I (749592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:36.532 > I (750612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:37.516 > I (751592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:38.514 > I (752592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:39.515 > I (753592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:40.514 > I (754592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:41.532 > I (755612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:42.517 > I (756592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:43.516 > I (757592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:44.517 > I (758592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:45.514 > I (759592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:46.541 > I (760612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:47.512 > I (761592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:48.513 > I (762592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:49.514 > I (763592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:50.517 > I (764592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:32:51.536 > I (765612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:32:52.517 > I (766592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:32:53.513 > I (767592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:32:54.519 > I (768592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:32:55.512 > I (769592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:32:56.532 > I (770612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:32:57.516 > I (771592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:32:58.512 > I (772592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:32:59.517 > I (773592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:00.512 > I (774592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:01.537 > I (775612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:02.512 > I (776592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:03.515 > I (777592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:04.517 > I (778592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:05.515 > I (779592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:06.536 > I (780612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:07.517 > I (781592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:08.512 > I (782592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:09.516 > I (783592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:10.519 > I (784592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:11.533 > I (785612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:12.513 > I (786592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:13.514 > I (787592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:14.517 > I (788592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:15.517 > I (789592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:16.535 > I (790612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:17.517 > I (791592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:18.518 > I (792592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:19.512 > I (793592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:20.516 > I (794592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:21.535 > I (795612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:22.517 > I (796592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:23.512 > I (797592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:24.517 > I (798592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:25.515 > I (799592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:26.537 > I (800612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:27.516 > I (801592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:28.512 > I (802592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:29.513 > I (803592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:30.514 > I (804592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:31.535 > I (805612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:32.516 > I (806592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:33.513 > I (807592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:34.512 > I (808592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:35.514 > I (809592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:36.542 > I (810612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:37.517 > I (811592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:38.517 > I (812592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:39.517 > I (813592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:40.517 > I (814592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:41.536 > I (815612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:42.517 > I (816592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:43.515 > I (817592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:44.515 > I (818592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:45.516 > I (819592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:46.541 > I (820612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:47.517 > I (821592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:48.517 > I (822592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:49.517 > I (823592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:50.517 > I (824592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:51.541 > I (825612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:52.516 > I (826592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:53.517 > I (827592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:54.517 > I (828592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:55.517 > I (829592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:56.535 > I (830612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:57.517 > I (831592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:58.517 > I (832592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:33:59.517 > I (833592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:00.517 > I (834592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:01.541 > I (835612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:02.517 > I (836592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:03.517 > I (837592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:04.517 > I (838592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:05.516 > I (839592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:06.541 > I (840612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:07.516 > I (841592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:08.517 > I (842592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:09.517 > I (843592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:10.517 > I (844592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:11.534 > I (845612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:12.517 > I (846592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:13.516 > I (847592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:14.517 > I (848592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:15.516 > I (849592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:16.540 > I (850612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:17.516 > I (851592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:18.516 > I (852592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:19.516 > I (853592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:20.518 > I (854592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:21.537 > I (855612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:22.516 > I (856592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:23.516 > I (857592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:24.516 > I (858592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:25.516 > I (859592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:26.537 > I (860612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:27.515 > I (861592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:28.515 > I (862592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:29.515 > I (863592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:30.515 > I (864592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:31.537 > I (865612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:32.515 > I (866592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:33.516 > I (867592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:34.514 > I (868592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:35.517 > I (869592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:36.541 > I (870612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:37.517 > I (871592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:38.517 > I (872592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:39.517 > I (873592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:40.517 > I (874592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:41.541 > I (875612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:42.517 > I (876592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:43.517 > I (877592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:44.517 > I (878592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:45.517 > I (879592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:46.541 > I (880612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:47.517 > I (881592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:48.517 > I (882592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:49.517 > I (883592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:50.517 > I (884592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:51.541 > I (885612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:52.517 > I (886592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:53.517 > I (887592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:54.516 > I (888592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:55.517 > I (889592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:34:56.541 > I (890612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:34:57.517 > I (891592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:34:58.514 > I (892592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:34:59.517 > I (893592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:00.517 > I (894592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:01.540 > I (895612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:02.517 > I (896592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:03.517 > I (897592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:04.517 > I (898592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:05.517 > I (899592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:06.541 > I (900612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:07.517 > I (901592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:08.517 > I (902592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:09.517 > I (903592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:10.516 > I (904592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:11.541 > I (905612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:12.517 > I (906592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:13.517 > I (907592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:14.516 > I (908592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:15.517 > I (909592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:16.541 > I (910612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:17.517 > I (911592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:18.516 > I (912592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:19.517 > I (913592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:20.517 > I (914592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:21.541 > I (915612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:22.517 > I (916592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:23.517 > I (917592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:24.517 > I (918592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:25.517 > I (919592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:26.541 > I (920612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:27.517 > I (921592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:28.517 > I (922592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:29.516 > I (923592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:30.517 > I (924592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:31.541 > I (925612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:32.517 > I (926592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:33.517 > I (927592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:34.517 > I (928592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:35.517 > I (929592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:36.541 > I (930612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:37.517 > I (931592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:38.513 > I (932592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:39.516 > I (933592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:40.517 > I (934592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:41.541 > I (935612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:42.517 > I (936592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:43.517 > I (937592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:44.516 > I (938592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:45.512 > I (939592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:46.540 > I (940612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:47.517 > I (941592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:48.517 > I (942592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:49.516 > I (943592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:50.517 > I (944592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:51.537 > I (945612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:52.516 > I (946592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:53.515 > I (947592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:54.515 > I (948592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:55.517 > I (949592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:56.536 > I (950612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:57.511 > I (951592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:58.515 > I (952592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:35:59.513 > I (953592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:00.512 > I (954592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:01.541 > I (955612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:02.517 > I (956592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:03.511 > I (957592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:04.517 > I (958592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:05.511 > I (959592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:06.541 > I (960612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:07.513 > I (961592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:08.516 > I (962592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:09.517 > I (963592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:10.511 > I (964592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:11.539 > I (965612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:12.511 > I (966592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:13.516 > I (967592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:14.514 > I (968592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:15.511 > I (969592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:16.534 > I (970612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:17.514 > I (971592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:18.516 > I (972592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:19.516 > I (973592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:20.511 > I (974592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:21.531 > I (975612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:22.517 > I (976592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:23.516 > I (977592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:24.510 > I (978592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:25.516 > I (979592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:26.541 > I (980612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:27.513 > I (981592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:28.512 > I (982592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:29.515 > I (983592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:30.517 > I (984592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:31.541 > I (985612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:32.511 > I (986592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:33.511 > I (987592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:34.513 > I (988592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:35.512 > I (989592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:36.541 > I (990612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:37.513 > I (991592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:38.513 > I (992592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:39.516 > I (993592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:40.513 > I (994592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:36:41.531 > I (995612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:36:42.512 > I (996592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:36:43.516 > I (997592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:36:44.517 > I (998592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:36:45.517 > I (999592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:36:46.533 > I (1000612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:36:47.513 > I (1001592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:36:48.513 > I (1002592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:36:49.511 > I (1003592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:36:50.511 > I (1004592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:36:51.541 > I (1005612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:36:52.511 > I (1006592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:36:53.517 > I (1007592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:36:54.514 > I (1008592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:36:55.516 > I (1009592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:36:56.541 > I (1010612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:36:57.512 > I (1011592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:36:58.515 > I (1012592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:36:59.515 > I (1013592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:00.511 > I (1014592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:01.541 > I (1015612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:02.511 > I (1016592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:03.515 > I (1017592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:04.516 > I (1018592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:05.511 > I (1019592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:06.541 > I (1020612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:07.516 > I (1021592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:08.516 > I (1022592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:09.511 > I (1023592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:10.511 > I (1024592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:11.531 > I (1025612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:12.510 > I (1026592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:13.511 > I (1027592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:14.511 > I (1028592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:15.516 > I (1029592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:16.540 > I (1030612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:17.516 > I (1031592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:18.511 > I (1032592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:19.510 > I (1033592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:20.511 > I (1034592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:21.540 > I (1035612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:22.513 > I (1036592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:23.514 > I (1037592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:24.516 > I (1038592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:25.510 > I (1039592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:26.539 > I (1040612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:27.511 > I (1041592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:28.515 > I (1042592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:29.511 > I (1043592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:30.511 > I (1044592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:31.540 > I (1045612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:32.516 > I (1046592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:33.511 > I (1047592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:34.516 > I (1048592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:35.515 > I (1049592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:36.540 > I (1050612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:37.512 > I (1051592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:38.514 > I (1052592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:39.516 > I (1053592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:40.516 > I (1054592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:41.540 > I (1055612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:42.511 > I (1056592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:43.512 > I (1057592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:44.511 > I (1058592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:45.516 > I (1059592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:46.540 > I (1060612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:47.511 > I (1061592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:48.515 > I (1062592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:49.516 > I (1063592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:50.516 > I (1064592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:51.540 > I (1065612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:52.516 > I (1066592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:53.510 > I (1067592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:54.516 > I (1068592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:55.516 > I (1069592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:56.540 > I (1070612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:57.516 > I (1071592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:58.516 > I (1072592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:37:59.511 > I (1073592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:38:00.511 > I (1074592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:38:01.539 > I (1075612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:38:02.511 > I (1076592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:38:03.511 > I (1077592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:38:04.515 > I (1078592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:38:05.511 > I (1079592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:38:06.540 > I (1080612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:38:07.512 > I (1081592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:38:08.516 > I (1082592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:38:09.516 > I (1083592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:38:10.515 > I (1084592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:38:11.538 > I (1085612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:38:12.511 > I (1086592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:38:13.511 > I (1087592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:38:14.511 > I (1088592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:38:15.511 > I (1089592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:38:16.539 > I (1090612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:38:17.510 > I (1091592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:38:18.511 > I (1092592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:38:19.511 > I (1093592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:38:20.513 > I (1094592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:38:21.538 > I (1095612) plant: Soil ADC: 3062 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:38:22.515 > I (1096592) plant: Soil ADC: 2320 | Status: NORMAL | Temp: 30 C | Humidity: 73 %
+
+13:38:23.511 > I (1097592) plant: Soil ADC: 2076 | Status: NORMAL | Temp: 30 C | Humidity: 73 %
+
+13:38:24.516 > I (1098592) plant: Soil ADC: 1623 | Status: NORMAL | Temp: 30 C | Humidity: 73 %
+
+13:38:24.522 > I (1098592) plant: Confirmed state change: NOT DRY
+
+13:38:24.563 > I (1098642) plant: Soil condition is no longer DRY.
+
+13:38:25.511 > I (1099592) plant: Soil ADC: 1171 | Status: WET | Temp: 30 C | Humidity: 73 %
+
+13:38:26.537 > I (1100612) plant: Soil ADC: 906 | Status: WET | Temp: 30 C | Humidity: 73 %
+
+13:38:27.516 > I (1101592) plant: Soil ADC: 904 | Status: WET | Temp: 30 C | Humidity: 73 %
+
+13:38:28.511 > I (1102592) plant: Soil ADC: 907 | Status: WET | Temp: 30 C | Humidity: 73 %
+
+13:38:29.511 > I (1103592) plant: Soil ADC: 908 | Status: WET | Temp: 30 C | Humidity: 73 %
+
+13:38:30.511 > I (1104592) plant: Soil ADC: 909 | Status: WET | Temp: 30 C | Humidity: 73 %
+
+13:38:31.537 > I (1105612) plant: Soil ADC: 907 | Status: WET | Temp: 30 C | Humidity: 73 %
+
+13:38:32.514 > I (1106592) plant: Soil ADC: 909 | Status: WET | Temp: 30 C | Humidity: 73 %
+
+13:38:33.515 > I (1107592) plant: Soil ADC: 911 | Status: WET | Temp: 30 C | Humidity: 73 %
+
+13:38:34.511 > I (1108592) plant: Soil ADC: 915 | Status: WET | Temp: 30 C | Humidity: 73 %
+
+13:38:35.511 > I (1109592) plant: Soil ADC: 915 | Status: WET | Temp: 30 C | Humidity: 73 %
+
+13:38:36.539 > I (1110612) plant: Soil ADC: 914 | Status: WET | Temp: 30 C | Humidity: 73 %
+
+13:38:37.511 > I (1111592) plant: Soil ADC: 947 | Status: WET | Temp: 30 C | Humidity: 73 %
+
+13:38:38.511 > I (1112592) plant: Soil ADC: 1450 | Status: WET | Temp: 30 C | Humidity: 73 %
+
+13:38:39.511 > I (1113592) plant: Soil ADC: 1974 | Status: NORMAL | Temp: 30 C | Humidity: 73 %
+
+13:38:40.511 > I (1114592) plant: Soil ADC: 2951 | Status: NORMAL | Temp: 30 C | Humidity: 73 %
+
+13:38:41.537 > I (1115612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:38:42.516 > I (1116592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:38:43.516 > I (1117592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:38:43.522 > I (1117592) plant: Confirmed state change: DRY
+
+13:38:43.560 > W (1117642) plant: ALERT: Soil is confirmed DRY!
+
+13:38:43.560 > I (1117642) plant: Notification delivery attempt 1 of 3
+
+13:38:43.571 > I (1117642) plant: Sending Telegram notification...
+
+13:38:44.516 > I (1118592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:38:45.516 > I (1119592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:38:46.491 > I (1120562) plant: Telegram notification sent successfully
+
+13:38:46.491 > I (1120562) plant: Connecting to Gmail SMTP...
+
+13:38:46.539 > I (1120612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:38:47.511 > I (1121592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:38:48.511 > I (1122592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:38:49.516 > I (1123592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:38:50.011 > I (1124082) plant: SMTP: 220 smtp.gmail.com ESMTP d2e1a72fcca58-8dfe398387dsm288287b3a.49 - gsmtp
+
+13:38:50.241 > I (1124312) plant: SMTP: 250-smtp.gmail.com at your service, [64.226.61.20]
+
+13:38:50.247 > I (1124312) plant: SMTP: 250-SIZE 35882577
+
+13:38:50.247 > I (1124312) plant: SMTP: 250-8BITMIME
+
+13:38:50.256 > I (1124322) plant: SMTP: 250-AUTH LOGIN PLAIN XOAUTH2 PLAIN-CLIENTTOKEN OAUTHBEARER XOAUTH
+
+13:38:50.261 > I (1124322) plant: SMTP: 250-ENHANCEDSTATUSCODES
+
+13:38:50.266 > I (1124332) plant: SMTP: 250-PIPELINING
+
+13:38:50.272 > I (1124332) plant: SMTP: 250-CHUNKING
+
+13:38:50.272 > I (1124342) plant: SMTP: 250-SMTPUTF8
+
+13:38:50.278 > I (1124342) plant: SMTP: 250 LIMITS MAILMAX=1000 RCPTMAX=100
+
+
+
+13:38:51.451 > I (1125532) plant: SMTP: 250 2.1.0 OK d2e1a72fcca58-8dfe398387dsm288287b3a.49 - gsmtp
+
+13:38:51.540 > I (1125612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:38:51.685 > I (1125752) plant: SMTP: 250 2.1.5 OK d2e1a72fcca58-8dfe398387dsm288287b3a.49 - gsmtp
+
+13:38:51.921 > I (1126002) plant: SMTP: 354 Go ahead d2e1a72fcca58-8dfe398387dsm288287b3a.49 - gsmtp
+
+13:38:52.511 > I (1126592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:38:52.962 > I (1127042) plant: SMTP: 250 2.0.0 OK  1796449132 d2e1a72fcca58-8dfe398387dsm288287b3a.49 - gsmtp
+
+13:38:52.971 > I (1127042) plant: Gmail notification sent successfully
+
+13:38:53.191 > I (1127262) plant: SMTP: 221 2.0.0 closing connection d2e1a72fcca58-8dfe398387dsm288287b3a.49 - gsmtp
+
+13:38:53.191 > I (1127262) plant: Sending ntfy notification...
+
+13:38:53.511 > I (1127592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:38:54.511 > I (1128592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:38:55.511 > I (1129592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:38:56.540 > I (1130612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:38:57.515 > I (1131592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:38:58.331 > I (1132402) plant: ntfy notification sent successfully
+
+13:38:58.336 > I (1132412) plant: Sending Discord notification...
+
+13:38:58.515 > I (1132592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:38:59.511 > I (1133592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:39:00.516 > I (1134592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:39:01.401 > I (1135472) plant: Discord notification sent successfully
+
+13:39:01.401 > I (1135472) plant: Delivery results: Telegram=OK, Gmail=OK, ntfy=OK, Discord=OK
+
+13:39:01.538 > I (1135612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:39:02.515 > I (1136592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:39:03.511 > I (1137592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:39:04.511 > I (1138592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:39:05.516 > I (1139592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 74 %
+
+13:39:06.539 > I (1140612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:07.516 > I (1141592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:08.515 > I (1142592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:09.516 > I (1143592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:10.517 > I (1144592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:11.540 > I (1145612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:12.511 > I (1146592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:13.516 > I (1147592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:14.515 > I (1148592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:15.511 > I (1149592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:16.540 > I (1150612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:17.511 > I (1151592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:18.516 > I (1152592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:19.511 > I (1153592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:20.511 > I (1154592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:21.535 > I (1155612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:22.516 > I (1156592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:23.511 > I (1157592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:24.516 > I (1158592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:25.516 > I (1159592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:26.539 > I (1160612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:27.511 > I (1161592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:28.511 > I (1162592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:29.511 > I (1163592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:30.516 > I (1164592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:31.538 > I (1165612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:32.511 > I (1166592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:33.511 > I (1167592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:34.511 > I (1168592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:35.511 > I (1169592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:36.537 > I (1170612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:37.511 > I (1171592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:38.511 > I (1172592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:39.511 > I (1173592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:40.511 > I (1174592) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %
+
+13:39:41.537 > I (1175612) plant: Soil ADC: 4095 | Status: DRY | Temp: 30 C | Humidity: 73 %

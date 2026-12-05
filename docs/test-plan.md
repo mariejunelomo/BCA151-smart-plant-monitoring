@@ -42,7 +42,7 @@ These tests verify hardware-independent logic. They do not verify sensor calibra
 | T1 | Startup and sensing | Power the board and observe the serial monitor | Board boots, tasks start, and sensor readings are printed | Passed |
 | T2 | Dry and wet states | Turn the potentiometer between wet and dry positions | DRY is confirmed after 3 consecutive readings above 3000; recovery is confirmed after 3 consecutive non-dry readings | Passed |
 | T3 | Invalid sensor reading | Observe a failed DHT11 read | Failure is logged and the environment is reported as unavailable instead of using an old reading | Passed |
-| T4 | Notification cooldown | Trigger another dry alert during the cooldown | The second alert is suppressed and the cooldown is logged | Passed (see `docs/results/test-c-cooldown-suppression.log`) |
+| T4 | Notification cooldown | Trigger repeated dry alerts during the 15-minute cooldown, then trigger a fresh DRY transition after expiry | Alerts during cooldown are suppressed; a new alert is delivered after cooldown expiry | Passed (see both cooldown logs below) |
 | T5 | Loss of connectivity | Observe the system during hotspot disconnection | Wi-Fi loss is detected, sensor readings continue, and the board reconnects | Passed |
 | T6 | Notification service error | Observe a failed notification service request | The error is logged and the system retries up to 3 times without an endless loop | Passed (ntfy timeout and Discord certificate error observed) |
 | T7 | Delivery on all channels | Trigger a dry alert and a recovery | Messages are successfully delivered through all four configured channels | Passed for Telegram, Gmail, ntfy and Discord |
@@ -90,8 +90,21 @@ The complete serial output is saved in `docs/results/hardware-integration-test.l
 
 - Unit-test output: `docs/results/unit-test-results.txt`
 - Hardware integration serial output: `docs/results/hardware-integration-test.log`
-- Cooldown test output: `docs/results/test-c-cooldown-suppression.log`
+- Earlier accelerated cooldown test: `docs/results/test-c-cooldown-suppression.log`
+- Full 15-minute hardware cooldown test: `docs/results/cooldown-15-minute-hardware-test.log`
 - Technical report: `docs/technical-report.pdf`
 - Static analysis results: documented in the README and technical report.
+
+### Full 15-minute cooldown verification
+
+The full-duration test was performed on the ESP32-S3 using the potentiometer to simulate soil conditions.
+
+- First alert successfully delivered to all four channels at 13:20:39.838.
+- Two subsequent DRY transitions during the cooldown were suppressed, with 649 and 407 seconds remaining.
+- After the cooldown expired, the potentiometer was moved to NOT DRY and then back to DRY to create a fresh confirmed state transition.
+- The second alert was successfully delivered to Telegram, Gmail, ntfy and Discord at 13:39:01.401.
+- The interval between successful alert deliveries was 18 minutes and 21.563 seconds.
+
+**Result: Passed.** The 15-minute cooldown was verified on actual ESP32-S3 hardware. A fresh DRY state transition is required to trigger another alert after the cooldown expires; the firmware does not automatically resend an alert while the state remains continuously DRY.
 
 The project uses a potentiometer as a soil sensor substitute, so real soil calibration remains future work.
