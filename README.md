@@ -176,6 +176,7 @@ BCA151-smart-plant-monitoring/
 │   │   └── system-block-diagram.png
 │   ├── results/
 │   │   ├── hardware-integration-test.log
+│   │   ├── cooldown-15-minute-hardware-test.log
 │   │   ├── test-c-cooldown-suppression.log
 │   │   └── unit-test-results.txt
 │   ├── technical-report.pdf
@@ -372,9 +373,12 @@ The system was tested on the real ESP32-S3 board. The B10K potentiometer was tur
 | Dry detection | The state changes to DRY after 3 consecutive readings above 3000 | Passed. `Confirmed state change: DRY` was logged |
 | Dry alert | The alert is sent to all four channels | Passed. Telegram, Gmail, ntfy and Discord all reported successful delivery |
 | Recovery | A recovery message is sent after the soil is no longer dry | Passed. `Confirmed state change: NOT DRY` was followed by successful delivery to all four channels |
-| Cooldown | A second alert is held back during the cooldown | Passed. The saved log shows `Alert suppressed: cool-down active (14 s left)` |
+| Cooldown suppression | Repeated DRY transitions during the 15-minute cooldown are suppressed | Passed. The accelerated test is saved in `docs/results/test-c-cooldown-suppression.log`; the full-duration hardware test is saved in `docs/results/cooldown-15-minute-hardware-test.log` |
+| Cooldown expiry | A fresh DRY transition after cooldown expiry can send another alert | Passed on ESP32-S3 hardware. Successful all-channel deliveries were 18 minutes and 21.563 seconds apart |
 
-The cooldown test log is saved in `docs/results/test-c-cooldown-suppression.log`.
+The full 15-minute test confirmed that two repeated DRY transitions were suppressed, with 649 and 407 seconds remaining. After the cooldown expired, the potentiometer was moved to NOT DRY and then back to DRY. The resulting alert was successfully delivered to Telegram, Gmail, ntfy and Discord.
+
+**Important behavior:** The firmware does not automatically resend an alert while the soil remains continuously DRY. After the cooldown expires, a fresh confirmed DRY state transition is required to trigger another alert.
 
 ### Hardware Integration Test
 
