@@ -1,5 +1,28 @@
 # Smart Plant Monitoring System
 
+<p align="center">
+  <img alt="ESP32-S3" src="https://img.shields.io/badge/ESP32--S3-dual_core-red">
+  <img alt="ESP-IDF" src="https://img.shields.io/badge/ESP--IDF-6.1.0-red">
+  <img alt="FreeRTOS" src="https://img.shields.io/badge/FreeRTOS-native_APIs-brightgreen">
+  <img alt="PlatformIO" src="https://img.shields.io/badge/PlatformIO-project-orange">
+  <img alt="Unit tests" src="https://img.shields.io/badge/unit_tests-36_passing-brightgreen">
+  <img alt="Cppcheck" src="https://img.shields.io/badge/cppcheck-0_high_%7C_0_medium-brightgreen">
+  <img alt="Notifications" src="https://img.shields.io/badge/notifications-Telegram_Gmail_ntfy_Discord-blue">
+</p>
+
+<p align="center">
+  <a href="#project-overview">Overview</a> ·
+  <a href="#system-architecture">Architecture</a> ·
+  <a href="#task-design">Tasks</a> ·
+  <a href="#inter-task-communication">Communication</a> ·
+  <a href="#state-machine">State machine</a> ·
+  <a href="#building-the-project">Build</a> ·
+  <a href="#unit-testing">Tests</a> ·
+  <a href="#functional-verification">Verification</a> ·
+  <a href="#engineering-decisions">Decisions</a> ·
+  <a href="#limitations">Limits</a>
+</p>
+
 ## Project Overview
 
 The Smart Plant Monitoring System is an embedded project built on an ESP32-S3 using ESP-IDF 6.1.0 and FreeRTOS. It measures soil moisture and air temperature and humidity. When the soil is confirmed to be dry, it sends an alert to four internet services: Telegram, Gmail, ntfy and Discord. It also sends a recovery message when the soil is no longer dry.
