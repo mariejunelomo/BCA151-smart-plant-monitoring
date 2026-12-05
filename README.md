@@ -409,6 +409,24 @@ The integration test used a potentiometer as a substitute for the soil moisture 
 
 Messages include the plant name, ADC value, available temperature and humidity readings, timestamp in UTC+8 and the reason for the alert.
 
+## Soil Moisture Interpretation
+
+The soil input is read with the 12-bit ESP32 ADC (0 to 4095, 12 dB attenuation). A **higher ADC value means drier soil**.
+
+The firmware does not compute a moisture percentage. It converts the raw ADC value into a status:
+
+| ADC value | Status | Effect |
+|---|---|---|
+| Below 1500 | WET | Shown in the serial log only |
+| 1500 to 3000 | NORMAL | Shown in the serial log only |
+| Above 3000 | DRY | Starts the alert after 3 consecutive readings |
+
+**Reference conditions.** With the potentiometer standing in for the soil sensor, the two reference conditions were its two ends of travel. The dry end gave an ADC value of about 4095, and the wet end gave a value near 0 in the test logs (`docs/results/`).
+
+**Basis for the thresholds.** The thresholds divide the ADC range into three zones. They were checked by turning the potentiometer through the range and confirming that the expected status and alerts followed. They have **not** been calibrated with real dry and wet soil. A real capacitive soil sensor would need its own readings in dry, moist and wet soil before the thresholds are final.
+
+The status classification is covered by the host-native unit tests in `test/test_plant_logic.c`.
+
 ## Engineering Decisions
 
 | Decision | Reason |
